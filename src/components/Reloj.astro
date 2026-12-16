@@ -1,0 +1,70 @@
+---
+/** Reloj del tardeo: avanza con el scroll de 17:00 al cierre. Decorativo (cada capítulo ya dice su hora). */
+---
+<div class="reloj" data-reloj aria-hidden="true">
+  <span class="reloj__punto"></span>
+  <span class="reloj__hora" data-reloj-hora>16:59</span>
+  <span class="reloj__momento" data-reloj-momento>a punto de empezar</span>
+</div>
+
+<style>
+  .reloj {
+    position: fixed;
+    left: var(--gutter);
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 90;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 1rem 0.55rem 0.8rem;
+    border-radius: 999px;
+    background: var(--noche);
+    color: var(--crema);
+    font-weight: 700;
+    font-size: 0.9rem;
+    line-height: 1;
+    box-shadow: 0 0.5rem 1.5rem -0.5rem rgb(21 10 30 / 0.5);
+    pointer-events: none;
+    transition: opacity 0.4s, transform 0.5s var(--ease-out);
+  }
+  .reloj__punto {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--magenta);
+    animation: late 1s ease-in-out infinite;
+  }
+  @keyframes late {
+    50% {
+      transform: scale(0.55);
+      opacity: 0.6;
+    }
+  }
+  .reloj__hora {
+    font-variant-numeric: tabular-nums;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+  }
+  .reloj__momento {
+    font-weight: 500;
+    color: color-mix(in srgb, var(--crema) 75%, transparent);
+  }
+  /* en reposo se retira; vuelve en cuanto se hace scroll (y siempre arriba del todo) */
+  :global(html.js) .reloj:not(:global(.is-activo)) {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  .reloj:global(.is-fuera) {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  :global(html:not(.js)) .reloj,
+  :global(html.menu-abierto) .reloj {
+    display: none;
+  }
+  @media (max-width: 30rem) {
+    .reloj__momento {
+      display: none;
+    }
+  }
+</style>

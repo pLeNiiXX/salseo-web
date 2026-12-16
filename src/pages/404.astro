@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Flecha from '../components/Flecha.astro';
+---
+<Base title="Aquí no hay salseo · 404" description="Esta página no existe." path="/404/" noindex themeColor="#df007a">
+  <section class="error tema-magenta">
+    <div class="envoltura">
+      <div class="error__logo" data-letras-entran><Logo titulo="" /></div>
+      <h1>Aquí no hay salseo.</h1>
+      <p class="lead">Esta página no existe, o se fue antes de la última canción.</p>
+      <div class="acciones">
+        <a class="btn" href="/">Volver a la fiesta <Flecha /></a>
+        <a class="btn btn--hueco" href="/entradas/">Próximos Salseos</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .error {
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding-block: 8rem 4rem;
+  }
+  .error__logo {
+    color: var(--amarillo);
+    max-width: 44rem;
+  }
+  .error__logo :global(.logo) {
+    width: 100%;
+    height: auto;
+  }
+  .error__logo :global(.logo__letra) {
+    animation: tambaleo 2.4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.3s);
+  }
+  @keyframes tambaleo {
+    50% {
+      transform: rotate(calc((var(--i) - 2.5) * 3deg)) translateY(-4%);
+    }
+  }
+  .error h1 {
+    font-size: var(--t-h1);
+    color: var(--crema);
+    margin-block: 2rem 1rem;
+  }
+  .error .acciones {
+    margin-top: 2rem;
+  }
+</style>

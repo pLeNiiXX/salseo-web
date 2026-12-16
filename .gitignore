@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.claude/
+.env
+.env.*
+.DS_Store
+*.log
+launch.json
+scripts/vista-previa-vercel.sh

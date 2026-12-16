@@ -1,0 +1,62 @@
+---
+/** «Ya han pasado por Salseo»: carruseles infinitos de logos (en blanco, sobre noche). */
+import { Image } from 'astro:assets';
+import { CLIENTES, type Cliente } from '../data/site';
+
+interface Props {
+  tipos?: Cliente['tipo'][];
+  /** Una sola fila en lugar de dos */
+  unaFila?: boolean;
+}
+const { tipos, unaFila = false } = Astro.props;
+const lista = tipos ? CLIENTES.filter((c) => tipos.includes(c.tipo)) : CLIENTES;
+const base = unaFila ? [lista] : [lista.filter((c) => c.tipo !== 'sala'), lista.filter((c) => c.tipo === 'sala')].filter((f) => f.length);
+// una fila corta se repite hasta llenar pantallas anchas (si no, el carrusel deja un hueco)
+const filas = base.map((f) => Array.from({ length: Math.ceil(12 / f.length) }, () => f).flat());
+---
+<div class="logos" data-marquee-veloz>
+  <ul class="sr-only">
+    {lista.map((c) => <li>{c.nombre}</li>)}
+  </ul>
+  {filas.map((fila, i) => (
+    <div class:list={['marquee', { 'marquee--inversa': i % 2 === 1 }]} style={`--dur:${Math.max(fila.length * 3.2, 30)}s`} aria-hidden="true">
+      {[0, 1].map((copia) => (
+        <div class="marquee__pista" data-copia={copia}>
+          {fila.map((c) => (
+            <Image src={c.logo} alt="" width={180} height={180} class="logos__img" loading="lazy" />
+          ))}
+        </div>
+      ))}
+    </div>
+  ))}
+</div>
+
+<style>
+  .logos {
+    display: grid;
+    gap: clamp(1rem, 3vw, 2rem);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .logos .marquee {
+    --gap: clamp(2rem, 5vw, 4.5rem);
+  }
+  .logos__img {
+    width: clamp(6.5rem, 12vw, 9.5rem);
+    height: auto;
+    opacity: 0.85;
+    transition: opacity 0.2s;
+  }
+  .logos__img:hover {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__pista[data-copia='1'] {
+      display: none;
+    }
+    .logos {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  }
+</style>

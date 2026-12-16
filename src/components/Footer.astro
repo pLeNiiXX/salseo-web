@@ -1,0 +1,169 @@
+---
+import Logo from './Logo.astro';
+import Icono from './Icono.astro';
+import { NAV, SITE, wa } from '../data/site';
+const año = new Date().getFullYear();
+---
+<footer class="pie tema-noche">
+  <div class="envoltura pie__rejilla">
+    <div class="pie__bloque pie__bloque--grande">
+      <p class="pie__titulo">¿Hay fiesta a la vista?</p>
+      <ul class="pie__contacto">
+        <li><a href={wa('¡Hola, Salseo! Os escribo desde la web.')} rel="noopener"><Icono nombre="whatsapp" /> WhatsApp</a></li>
+        <li><a href={SITE.telefonoHref}><Icono nombre="telefono" /> {SITE.telefono}</a></li>
+        <li><a href={`mailto:${SITE.email}`}><Icono nombre="correo" /> {SITE.email}</a></li>
+      </ul>
+    </div>
+
+    <nav class="pie__bloque" aria-label="Pie de página">
+      <p class="pie__etiqueta">Salseo</p>
+      <ul>
+        {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><a href="/contacto/">Monta tu Salseo</a></li>
+      </ul>
+    </nav>
+
+    <div class="pie__bloque">
+      <p class="pie__etiqueta">Entradas</p>
+      <ul>
+        <li><a href="/entradas/">Próximos Salseos</a></li>
+        <li><a href={SITE.entradas} rel="noopener">Fourvenues · Bilbao</a></li>
+        <li><a href={SITE.entradasBig} rel="noopener">Fourvenues · Big Events</a></li>
+      </ul>
+      <p class="pie__etiqueta">Síguenos</p>
+      <ul>
+        <li><a href={SITE.instagram} rel="noopener"><Icono nombre="instagram" /> {SITE.instagramHandle}</a></li>
+        <li><a href={SITE.instagramDonosti} rel="noopener"><Icono nombre="instagram" /> @salseodonosti</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pie__logo" data-letras-entran>
+    <Logo titulo="" />
+  </div>
+
+  <div class="envoltura pie__legal">
+    <p>© {año} {SITE.razonSocial} · Hecho en Bilbao, con glitter.</p>
+    <ul>
+      <li>
+        <button class="pausa-btn" type="button" aria-pressed="false" aria-label="Pausar animaciones" data-pausa>
+          <span class="pausa-btn__pausar"><svg width="0.9em" height="0.9em" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1" width="2.4" height="8" rx=".6" fill="currentColor"/><rect x="6.1" y="1" width="2.4" height="8" rx=".6" fill="currentColor"/></svg> Pausar animaciones</span><span class="pausa-btn__seguir"><svg width="0.9em" height="0.9em" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6a.6.6 0 0 0 .9.5l6.2-3.8a.6.6 0 0 0 0-1L2.9.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg> Reanudar animaciones</span>
+        </button>
+      </li>
+      <li><a href="/aviso-legal/">Aviso legal</a></li>
+      <li><a href="/privacidad/">Privacidad</a></li>
+      <li><a href="/cookies/">Cookies</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    position: relative;
+    padding-top: clamp(4rem, 8vw, 7rem);
+    overflow: hidden;
+  }
+  .pie__rejilla {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 48rem) {
+    .pie__rejilla {
+      grid-template-columns: 1.6fr 1fr 1fr;
+    }
+  }
+  .pie__titulo {
+    font-weight: 800;
+    font-stretch: 78%;
+    font-size: var(--t-h3);
+    line-height: 1;
+    margin-bottom: 1.25rem;
+  }
+  .pie__etiqueta {
+    font-size: var(--t-small);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--amarillo);
+    margin-bottom: 0.75rem;
+  }
+  .pie__bloque ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .pie__bloque ul + .pie__etiqueta {
+    margin-top: 1.75rem;
+  }
+  .pie__bloque a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding-block: 0.3rem;
+    text-decoration: none;
+  }
+  .pie__bloque a:hover {
+    color: var(--amarillo);
+  }
+  .pie__contacto a {
+    font-size: var(--t-lead);
+    font-weight: 600;
+  }
+  .pie__logo {
+    color: var(--magenta);
+    padding: clamp(3rem, 7vw, 6rem) var(--gutter) 0;
+    max-width: var(--max);
+    margin-inline: auto;
+  }
+  .pie__logo :global(.logo) {
+    width: 100%;
+    height: auto;
+  }
+  .pie__logo:hover :global(.logo__letra) {
+    animation: baile 0.9s var(--ease-rebote) calc(var(--i) * 60ms);
+  }
+  @keyframes baile {
+    30% {
+      transform: translateY(-12%) rotate(-6deg);
+    }
+    60% {
+      transform: translateY(2%) rotate(4deg);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .pie__logo:not(.is-visible) :global(.logo__letra) {
+      transform: translateY(70%) rotate(10deg);
+      opacity: 0;
+    }
+    .pie__logo :global(.logo__letra) {
+      transition:
+        transform 1s var(--ease-rebote) calc(var(--i) * 80ms),
+        opacity 0.5s var(--ease-out) calc(var(--i) * 80ms);
+    }
+  }
+  .pie__legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 1.5rem 2rem;
+    font-size: var(--t-small);
+    color: color-mix(in srgb, var(--crema) 75%, transparent);
+  }
+  .pie__legal ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    list-style: none;
+    padding: 0;
+  }
+  .pie__legal a {
+    text-decoration: none;
+  }
+  .pie__legal a:hover {
+    color: var(--amarillo);
+  }
+</style>

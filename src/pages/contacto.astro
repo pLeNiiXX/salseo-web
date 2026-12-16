@@ -1,0 +1,478 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Icono from '../components/Icono.astro';
+import { SITE, FERIA, wa } from '../data/site';
+
+const path = '/contacto/';
+const title = 'Monta tu Salseo · Contacto';
+const description =
+  'Cuéntanos tu fiesta y la montamos: ayuntamientos, salas, grandes eventos y bodas. Elige formato, fecha, gente y puestos y envíanoslo por WhatsApp o por correo.';
+
+const tipos = ['Fiestas de pueblo', 'Sala o club', 'Gran evento o marca', 'Boda', 'Otra cosa'];
+const gentes = ['Menos de 200', '200 – 1.000', '1.000 – 5.000', 'Más de 5.000', 'Ni idea todavía'];
+const puestos = FERIA.map((p) => p.nombre);
+---
+<Base title={title} description={description} path={path} crumbs={[{ name: 'Contacto', path }]} pageType="ContactPage">
+  <section class="monta tema-crema">
+    <div class="envoltura">
+      <p class="hora">Monta tu Salseo</p>
+      <h1 class="monta__titulo">Cuéntanos tu fiesta. <span>La montamos.</span></h1>
+      <p class="lead monta__lead">Tipo de evento, sitio, gente y lo que no puede faltar. Te respondemos con una propuesta. Si lo prefieres, llámanos al <a href={SITE.telefonoHref}>{SITE.telefono}</a>.</p>
+
+      <div class="monta__rejilla">
+        <form class="monta__form" data-monta data-whatsapp={SITE.whatsapp} data-email={SITE.email} action={`mailto:${SITE.email}`} method="post" enctype="text/plain">
+          <fieldset class="campo">
+            <legend><span class="campo__n">1</span> ¿Qué celebramos?</legend>
+            <div class="chips">
+              {tipos.map((t, i) => (
+                <label class="chip"><input type="radio" name="tipo" value={t} checked={i === 0} /><span>{t}</span></label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset class="campo">
+            <legend><span class="campo__n">2</span> ¿Cuándo y dónde?</legend>
+            <div class="campo__fila">
+              <label class="entrada">
+                <span>Fecha</span>
+                <input type="date" name="fecha" />
+              </label>
+              <label class="entrada">
+                <span>Municipio o espacio</span>
+                <input type="text" name="lugar" placeholder="Plaza de…, sala…, jardín…" autocomplete="address-level2" />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="campo">
+            <legend><span class="campo__n">3</span> ¿Cuánta gente?</legend>
+            <div class="chips">
+              {gentes.map((g, i) => (
+                <label class="chip"><input type="radio" name="gente" value={g} checked={i === 4} /><span>{g}</span></label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset class="campo">
+            <legend><span class="campo__n">4</span> ¿Qué no puede faltar?</legend>
+            <div class="chips">
+              {puestos.map((p) => (
+                <label class="chip chip--check"><input type="checkbox" name="puestos" value={p} /><span>{p}</span></label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset class="campo">
+            <legend><span class="campo__n">5</span> ¿Quién organiza?</legend>
+            <div class="campo__fila">
+              <label class="entrada">
+                <span>Nombre <abbr title="obligatorio">*</abbr></span>
+                <input type="text" name="nombre" required autocomplete="name" aria-describedby="monta-error" />
+              </label>
+              <label class="entrada">
+                <span>Teléfono</span>
+                <input type="tel" name="telefono" autocomplete="tel" inputmode="tel" />
+              </label>
+            </div>
+            <label class="entrada">
+              <span>Lo que quieras contarnos</span>
+              <textarea name="mensaje" rows="4" placeholder="Horarios, público, ideas locas…"></textarea>
+            </label>
+          </fieldset>
+
+          <div class="monta__enviar">
+            <button class="btn btn--magenta" type="submit" data-enviar="whatsapp"><Icono nombre="whatsapp" /> Enviar por WhatsApp</button>
+            <button class="btn btn--hueco" type="submit" data-enviar="correo"><Icono nombre="correo" /> Enviar por correo</button>
+          </div>
+          <p class="monta__legal">Al enviar se abre WhatsApp o tu correo con el mensaje ya escrito; esta web no guarda nada. Lo que nos mandes lo tratamos como se explica en la <a href="/privacidad/">política de privacidad</a>.</p>
+          <p class="monta__error" id="monta-error" role="alert" data-error hidden>Dinos al menos tu nombre para saber a quién respondemos.</p>
+        </form>
+
+        <aside class="cartelito" aria-label="Así va tu Salseo">
+          <div class="cartelito__papel" data-cartelito>
+            <p class="cartelito__pre">Así va tu fiesta</p>
+            <Logo titulo="" class="cartelito__logo" />
+            <p class="cartelito__tipo" data-c-tipo>Fiestas de pueblo</p>
+            <p class="cartelito__lugar"><span data-c-lugar>en tu plaza</span></p>
+            <p class="cartelito__fecha" data-c-fecha>Fecha por decidir</p>
+            <p class="cartelito__gente">Gente: <strong data-c-gente>ni idea todavía</strong></p>
+            <ul class="cartelito__puestos" data-c-puestos>
+              <li class="cartelito__vacio">Elige puestos y aparecen aquí</li>
+            </ul>
+            <p class="cartelito__org">Organiza: <strong data-c-nombre>tú</strong></p>
+          </div>
+          <div class="cartelito__directo">
+            <p>¿Prisa? Escríbenos directamente.</p>
+            <div class="acciones">
+              <a class="btn" href={wa('¡Hola, Salseo! Quiero montar una fiesta.')} rel="noopener"><Icono nombre="whatsapp" /> WhatsApp</a>
+              <a class="btn btn--hueco" href={`mailto:${SITE.email}`}><Icono nombre="correo" /> Correo</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-monta]');
+  if (form) {
+    // la validación la hace el script (con aviso propio); sin JS, el navegador valida y envía por correo
+    form.noValidate = true;
+    const WHATSAPP = form.dataset.whatsapp!;
+    const EMAIL = form.dataset.email!;
+    const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+    const c = {
+      tipo: $('[data-c-tipo]'),
+      lugar: $('[data-c-lugar]'),
+      fecha: $('[data-c-fecha]'),
+      gente: $('[data-c-gente]'),
+      puestos: $('[data-c-puestos]'),
+      nombre: $('[data-c-nombre]'),
+      papel: $('[data-cartelito]'),
+    };
+    const fmt = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+    const datos = () => {
+      const f = new FormData(form);
+      const fecha = String(f.get('fecha') || '');
+      return {
+        tipo: String(f.get('tipo') || ''),
+        fecha,
+        fechaTxt: fecha ? fmt.format(new Date(fecha + 'T12:00:00')).replace(/^./, (l) => l.toUpperCase()) : '',
+        lugar: String(f.get('lugar') || '').trim(),
+        gente: String(f.get('gente') || ''),
+        puestos: f.getAll('puestos').map(String),
+        nombre: String(f.get('nombre') || '').trim(),
+        telefono: String(f.get('telefono') || '').trim(),
+        mensaje: String(f.get('mensaje') || '').trim(),
+      };
+    };
+
+    const pintar = () => {
+      const d = datos();
+      c.tipo.textContent = d.tipo;
+      c.lugar.textContent = d.lugar ? `en ${d.lugar}` : 'en tu plaza';
+      c.fecha.textContent = d.fechaTxt || 'Fecha por decidir';
+      c.gente.textContent = d.gente.toLowerCase();
+      c.nombre.textContent = d.nombre || 'tú';
+      c.puestos.replaceChildren(
+        ...(d.puestos.length
+          ? d.puestos.map((p, i) => {
+              const li = document.createElement('li');
+              li.textContent = p;
+              li.style.setProperty('--giro', `${i % 2 ? 5 : -5}deg`);
+              return li;
+            })
+          : [Object.assign(document.createElement('li'), { className: 'cartelito__vacio', textContent: 'Elige puestos y aparecen aquí' })]),
+      );
+      c.papel.classList.remove('is-brinco');
+      void c.papel.offsetWidth;
+      c.papel.classList.add('is-brinco');
+    };
+
+    const mensaje = () => {
+      const d = datos();
+      return [
+        '¡Hola, Salseo! Quiero montar una fiesta.',
+        '',
+        `• Qué: ${d.tipo}`,
+        `• Cuándo: ${d.fechaTxt || 'sin fecha todavía'}`,
+        `• Dónde: ${d.lugar || 'por concretar'}`,
+        `• Gente: ${d.gente}`,
+        `• No puede faltar: ${d.puestos.length ? d.puestos.join(', ') : 'lo que nos recomendéis'}`,
+        d.mensaje ? `\n${d.mensaje}` : '',
+        '',
+        `${d.nombre}${d.telefono ? ` · ${d.telefono}` : ''}`,
+      ]
+        .filter((l, i, a) => !(l === '' && a[i - 1] === ''))
+        .join('\n');
+    };
+
+    form.addEventListener('input', pintar);
+    form.addEventListener('change', pintar);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const error = $('[data-error]');
+      const campo = form.elements.namedItem('nombre') as HTMLInputElement;
+      const d = datos();
+      if (!d.nombre) {
+        campo.setAttribute('aria-invalid', 'true');
+        error.hidden = false;
+        campo.focus();
+        return;
+      }
+      campo.removeAttribute('aria-invalid');
+      error.hidden = true;
+      const texto = mensaje();
+      const por = ((e as SubmitEvent).submitter as HTMLElement | null)?.dataset.enviar ?? 'whatsapp';
+      if (por === 'whatsapp') window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+      else location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Monta tu Salseo · ${d.tipo}`)}&body=${encodeURIComponent(texto)}`;
+    });
+    pintar();
+  }
+</script>
+
+<style>
+  .monta {
+    padding-block: clamp(8rem, 16vw, 11rem) clamp(4rem, 8vw, 7rem);
+  }
+  .monta__titulo {
+    font-size: var(--t-h1);
+    margin-block: 1rem 1.5rem;
+    max-width: 14ch;
+  }
+  .monta__titulo span {
+    color: var(--magenta-hondo);
+  }
+  .monta__lead {
+    max-width: 48ch;
+  }
+  .monta__lead a {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .monta__rejilla {
+    display: grid;
+    gap: 3rem;
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+  }
+  @media (min-width: 64rem) {
+    .monta__rejilla {
+      grid-template-columns: 1.4fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .cartelito {
+      position: sticky;
+      top: 6.5rem;
+    }
+  }
+  .monta__form {
+    display: grid;
+    gap: 2.25rem;
+  }
+  .campo {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+  }
+  .campo legend {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0;
+    margin-bottom: 1rem;
+    font-weight: 800;
+    font-stretch: 80%;
+    font-size: var(--t-h3);
+    line-height: 1;
+  }
+  .campo__n {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--magenta);
+    color: var(--blanco);
+    font-size: 1.1rem;
+    font-stretch: 100%;
+  }
+  .campo__fila {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 40rem) {
+    .campo__fila {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chip {
+    position: relative;
+    cursor: pointer;
+  }
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+  .chip span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.9rem;
+    padding: 0.6rem 1.15rem;
+    border: 2px solid var(--tinta);
+    border-radius: 999px;
+    font-weight: 700;
+    transition: background-color 0.2s, color 0.2s, transform 0.35s var(--ease-rebote);
+  }
+  .chip:hover span {
+    transform: rotate(-2deg);
+  }
+  .chip input:checked + span {
+    background: var(--tinta);
+    color: var(--amarillo);
+    transform: rotate(-3deg) scale(1.03);
+  }
+  .chip--check input:checked + span::before {
+    content: '✓';
+    margin-right: 0.4em;
+  }
+  .chip input:focus-visible + span {
+    outline: 3px solid var(--magenta);
+    outline-offset: 3px;
+  }
+  .entrada {
+    display: grid;
+    gap: 0.4rem;
+    font-weight: 700;
+  }
+  .entrada abbr {
+    text-decoration: none;
+    color: var(--magenta-hondo);
+  }
+  .entrada input,
+  .entrada textarea {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--tinta);
+    border-radius: 0.9rem;
+    background: var(--blanco);
+    font-weight: 500;
+  }
+  .entrada textarea {
+    resize: vertical;
+  }
+  .entrada input:focus-visible,
+  .entrada textarea:focus-visible {
+    outline: 3px solid var(--magenta);
+    outline-offset: 2px;
+  }
+  .monta__enviar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .monta__legal {
+    font-size: var(--t-small);
+    max-width: 60ch;
+  }
+  .monta__error {
+    font-weight: 700;
+    color: var(--magenta-hondo);
+  }
+
+  /* el cartel que se va montando */
+  .cartelito__papel {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: var(--radio-l);
+    background: var(--magenta);
+    color: var(--blanco);
+    box-shadow: 0 2rem 4rem -2rem rgb(223 0 122 / 0.6);
+    rotate: 1.5deg;
+  }
+  .cartelito__papel.is-brinco {
+    animation: brinco-cartel 0.5s var(--ease-rebote);
+  }
+  @keyframes brinco-cartel {
+    40% {
+      transform: scale(1.02) rotate(-1deg);
+    }
+  }
+  .cartelito__pre {
+    font-size: var(--t-small);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .cartelito :global(.cartelito__logo) {
+    width: 100%;
+    height: auto;
+    color: var(--amarillo);
+    margin-block: 0.25rem;
+  }
+  .cartelito__tipo {
+    font-weight: 800;
+    font-stretch: 78%;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    line-height: 1;
+    color: var(--crema);
+  }
+  .cartelito__lugar {
+    font-weight: 700;
+    font-size: var(--t-lead);
+    overflow-wrap: anywhere;
+  }
+  .cartelito__fecha {
+    display: inline-block;
+    justify-self: start;
+    padding: 0.4em 0.8em;
+    border-radius: 999px;
+    background: var(--noche);
+    color: var(--amarillo);
+    font-weight: 700;
+  }
+  .cartelito__puestos {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+  }
+  .cartelito__puestos :global(li) {
+    padding: 0.4em 0.8em;
+    border-radius: 999px;
+    background: var(--amarillo);
+    color: var(--tinta);
+    font-weight: 800;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    rotate: var(--giro, 0deg);
+    animation: pega 0.45s var(--ease-rebote);
+  }
+  .cartelito__puestos :global(li.cartelito__vacio) {
+    background: none;
+    color: var(--blanco);
+    border: 2px dashed color-mix(in srgb, var(--blanco) 60%, transparent);
+    text-transform: none;
+    font-weight: 600;
+    animation: none;
+  }
+  @keyframes pega {
+    from {
+      scale: 0.3;
+      opacity: 0;
+    }
+  }
+  .cartelito__org {
+    font-size: var(--t-small);
+    overflow-wrap: anywhere;
+  }
+  .cartelito__directo {
+    margin-top: 2rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .cartelito__directo p {
+    font-weight: 700;
+  }
+  :global(html:not(.js)) .cartelito__papel {
+    display: none;
+  }
+</style>

@@ -1,0 +1,280 @@
+---
+import Logo from './Logo.astro';
+import Flecha from './Flecha.astro';
+import Icono from './Icono.astro';
+import { NAV, SITE, wa } from '../data/site';
+
+const actual = Astro.url.pathname;
+const esActual = (href: string) => actual === href || (href !== '/' && actual.startsWith(href));
+---
+<header class="cabecera" data-cabecera>
+  <div class="cabecera__barra">
+    <a class="cabecera__logo" href="/" aria-label="Salseo, inicio">
+      <Logo titulo="" />
+    </a>
+
+    <nav class="cabecera__nav" aria-label="Principal">
+      <ul>
+        {NAV.map((n) => (
+          <li>
+            <a href={n.href} aria-current={esActual(n.href) ? 'page' : undefined}>{n.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="cabecera__acciones">
+      <a class="cabecera__entradas" href="/entradas/" aria-current={esActual('/entradas/') ? 'page' : undefined}>
+        <Icono nombre="ticket" /><span>Entradas</span>
+      </a>
+      <a class="btn cabecera__cta" href="/contacto/">Monta tu Salseo</a>
+      <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu-movil" data-menu-toggle>
+        <span class="cabecera__menu-txt">Menú</span>
+        <span class="cabecera__hamburguesa" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="menu-movil tema-magenta" id="menu-movil" hidden data-lenis-prevent>
+    <nav aria-label="Menú">
+      <ul class="menu-movil__lista">
+        {[{ href: '/', label: 'Inicio' }, ...NAV, { href: '/entradas/', label: 'Entradas' }, { href: '/contacto/', label: 'Monta tu Salseo' }].map((n, i) => (
+          <li style={`--i:${i}`}>
+            <a href={n.href} aria-current={actual === n.href ? 'page' : undefined}>{n.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="menu-movil__pie">
+      <a class="btn" href={wa('¡Hola, Salseo! Quiero montar una fiesta.')} rel="noopener"><Icono nombre="whatsapp" /> WhatsApp</a>
+      <a class="btn btn--hueco" href={SITE.instagram} rel="noopener"><Icono nombre="instagram" /> {SITE.instagramHandle}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .cabecera {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    padding: 0.75rem var(--gutter) 0;
+    pointer-events: none;
+    view-transition-name: cabecera;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .cabecera.is-oculta:not(:focus-within) {
+    transform: translateY(-120%);
+  }
+  .cabecera__barra {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding: 0.45rem 0.45rem 0.45rem 1.25rem;
+    border-radius: 999px;
+    background: var(--noche);
+    color: var(--crema);
+    box-shadow: 0 0.5rem 2rem -0.5rem rgb(21 10 30 / 0.45);
+  }
+  .cabecera__logo {
+    display: block;
+    color: var(--magenta);
+    flex-shrink: 0;
+    padding-block: 0.35rem;
+  }
+  .cabecera__logo :global(.logo) {
+    height: 1.55rem;
+    width: auto;
+  }
+  .cabecera__logo:hover :global(.logo__letra) {
+    animation: brinco 0.5s var(--ease-rebote) calc(var(--i) * 45ms);
+  }
+  @keyframes brinco {
+    40% {
+      transform: translateY(-22%) rotate(-5deg);
+    }
+  }
+
+  .cabecera__nav {
+    display: none;
+    margin-inline: auto;
+  }
+  .cabecera__nav ul {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    padding: 0;
+  }
+  .cabecera__nav a,
+  .cabecera__entradas {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    padding: 0.55rem 0.85rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.975rem;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .cabecera__nav a:hover,
+  .cabecera__entradas:hover {
+    background: var(--noche-3);
+  }
+  .cabecera__nav a[aria-current='page'],
+  .cabecera__entradas[aria-current='page'] {
+    color: var(--amarillo);
+    text-decoration: underline 2px;
+    text-underline-offset: 0.35em;
+  }
+
+  .cabecera__acciones {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: auto;
+  }
+  .cabecera__cta {
+    min-height: 2.75rem;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.975rem;
+    display: none;
+  }
+  .cabecera__entradas {
+    min-height: 2.75rem;
+  }
+  .cabecera__entradas span {
+    /* en móvil solo se ve el icono, pero el enlace conserva su nombre */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .cabecera__menu {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--amarillo);
+    color: var(--tinta);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .cabecera__hamburguesa {
+    display: grid;
+    gap: 5px;
+  }
+  .cabecera__hamburguesa i {
+    display: block;
+    width: 18px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.35s var(--ease-rebote);
+  }
+  .cabecera__menu[aria-expanded='true'] .cabecera__hamburguesa i:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+  .cabecera__menu[aria-expanded='true'] .cabecera__hamburguesa i:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
+  }
+
+  @media (min-width: 40rem) {
+    .cabecera__entradas span {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip: auto;
+    }
+    .cabecera__cta {
+      display: inline-flex;
+    }
+  }
+  @media (min-width: 72rem) {
+    .cabecera__nav {
+      display: block;
+    }
+    .cabecera__menu {
+      display: none;
+    }
+  }
+
+  /* menú móvil: pantalla magenta con enlaces enormes */
+  .menu-movil {
+    pointer-events: auto;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 6.5rem var(--gutter) 2rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .menu-movil[hidden] {
+    display: none;
+  }
+  .menu-movil:not([hidden]) {
+    animation: menu-entra 0.55s var(--ease-telon) both;
+  }
+  @keyframes menu-entra {
+    from {
+      clip-path: circle(0 at calc(100% - 3.5rem) 2.5rem);
+    }
+    to {
+      clip-path: circle(150vmax at calc(100% - 3.5rem) 2.5rem);
+    }
+  }
+  .menu-movil__lista {
+    list-style: none;
+    padding: 0;
+  }
+  .menu-movil__lista li {
+    animation: sube 0.6s var(--ease-out) calc(0.12s + var(--i) * 40ms) both;
+  }
+  @keyframes sube {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+  }
+  .menu-movil__lista a {
+    display: block;
+    padding-block: 0.1rem;
+    font-weight: 800;
+    font-stretch: 78%;
+    font-size: clamp(2.25rem, 10vw, 4rem);
+    line-height: 1.05;
+    text-decoration: none;
+  }
+  .menu-movil__lista a[aria-current='page'] {
+    color: var(--noche);
+  }
+  .menu-movil__lista a[aria-current='page']::after {
+    content: ' ●';
+    font-size: 0.4em;
+    vertical-align: middle;
+  }
+  .menu-movil__pie {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  :global(html.menu-abierto) {
+    overflow: hidden;
+  }
+  /* con el menú abierto, la cabecera entra en la captura de la página y se va con ella en la transición */
+  :global(html.menu-abierto) .cabecera {
+    view-transition-name: none;
+  }
+</style>

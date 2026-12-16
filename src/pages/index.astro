@@ -1,0 +1,1017 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Flecha from '../components/Flecha.astro';
+import Icono from '../components/Icono.astro';
+import Logos from '../components/Logos.astro';
+import Salseos from '../components/Salseos.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import logo from '../data/logo.json';
+import { FERIA, PRODUCCION, PUERTAS, MARCAS_FIESTA } from '../data/site';
+
+import posterH from '../assets/cine/cabecera-h.png';
+import posterV from '../assets/cine/cabecera-v.png';
+import photocallCorazones from '../assets/fotos/photocall-corazones.jpg';
+import carpaCuadrilla from '../assets/fotos/carpa-cuadrilla.jpg';
+import sombrero from '../assets/fotos/sombrero-vaquero.jpg';
+import escenarioDj from '../assets/fotos/escenario-dj.jpg';
+import cabinaLuces from '../assets/fotos/cabina-luces.jpg';
+import cabinaRiano from '../assets/fotos/cabina-riano.jpg';
+import maquillajeCaja from '../assets/fotos/maquillaje-caja.jpg';
+import photocallVaqueras from '../assets/fotos/photocall-vaqueras.jpg';
+import megaPista from '../assets/fotos/mega-salseo-pista.jpg';
+import fanzone from '../assets/fotos/fanzone-nissan.jpg';
+
+const pH = await getImage({ src: posterH, width: 1600, format: 'webp', quality: 70 });
+const pHs = await getImage({ src: posterH, width: 960, format: 'webp', quality: 70 });
+const pV = await getImage({ src: posterV, width: 720, format: 'webp', quality: 70 });
+
+// Capa magenta con las letras recortadas: un rectángulo enorme menos el logo (regla par-impar).
+const capa = (v: (typeof logo)['horizontal']) =>
+  `M${-4 * v.w} ${-8 * v.h}H${5 * v.w}V${9 * v.h}H${-4 * v.w}Z` + v.letras.join('');
+const origen = (v: (typeof logo)['horizontal']) =>
+  `${((v.punto[0] / v.w) * 100).toFixed(2)}% ${((v.punto[1] / v.h) * 100).toFixed(2)}%`;
+
+const FOTOS_ENCAJA = [
+  { foto: escenarioDj, alt: 'DJ en el escenario de Salseo con el público iluminado en violeta' },
+  { foto: cabinaLuces, alt: 'Columna de focos violetas junto a la cabina, con guirnaldas de luces' },
+  { foto: cabinaRiano, alt: 'DJ con los brazos en alto en la cabina de Salseo, con flores y letras gigantes de Riaño' },
+  { foto: maquillajeCaja, alt: 'Caja de maquillaje rosa con purpurinas iluminada con luz de neón' },
+  { foto: photocallVaqueras, alt: 'Dos amigas con sombreros vaqueros rosas posando en el photocall de Salseo' },
+];
+
+const frase = 'Aquí no importa la edad. Importa el ritmo.';
+const titulo = 'Salseo · Productora de tardeos y fiestas en Bilbao';
+const descripcion =
+  'Tardeos, fiestas de pueblo, salas, grandes eventos y bodas. Salseo monta la fiesta entera en Bilbao y alrededores: música, luces, DJs y una feria.';
+---
+<Base
+  title={titulo}
+  description={descripcion}
+  path="/"
+  reloj
+  themeColor="#df007a"
+  preload={[
+    { href: pV.src, media: '(max-aspect-ratio: 4/5)' },
+    { href: pH.src, imagesrcset: `${pHs.src} 960w, ${pH.src} 1600w`, imagesizes: '100vw', media: '(min-aspect-ratio: 4.001/5)' },
+  ]}
+>
+  <!-- 16:59 · El cartel: el vídeo vive dentro de las letras y la cámara entra por la E -->
+  <section class="cartel" data-cartel data-capitulo data-hora="16:59" data-momento="a punto de empezar" data-color="#df007a">
+   <div class="cartel__fijo">
+    <div class="cartel__escena">
+      <div class="cartel__video" data-cartel-video>
+        <picture>
+          <source media="(max-aspect-ratio: 4/5)" srcset={pV.src} />
+          <img src={pH.src} srcset={`${pHs.src} 960w, ${pH.src} 1600w`} sizes="100vw" alt="" width="1600" height="900" fetchpriority="high" decoding="async" />
+        </picture>
+        <video data-cine muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+          <source data-src="/media/cine/cabecera-720x1280-av1.mp4" data-media="(max-aspect-ratio: 4/5)" type='video/mp4; codecs="av01.0.05M.08"' />
+          <source data-src="/media/cine/cabecera-720x1280.mp4" data-media="(max-aspect-ratio: 4/5)" type="video/mp4" />
+          <source data-src="/media/cine/cabecera-1920-av1.mp4" data-media="(min-aspect-ratio: 4.001/5)" type='video/mp4; codecs="av01.0.08M.08"' />
+          <source data-src="/media/cine/cabecera-1600.mp4" data-media="(min-aspect-ratio: 4.001/5)" type="video/mp4" />
+        </video>
+        <div class="cartel__velo"></div>
+      </div>
+
+      <svg class="cartel__capa cartel__capa--h" viewBox={`0 0 ${logo.horizontal.w} ${logo.horizontal.h}`} style={`transform-origin:${origen(logo.horizontal)}`} aria-hidden="true" focusable="false" data-cartel-capa>
+        <path fill="currentColor" fill-rule="evenodd" d={capa(logo.horizontal)} />
+      </svg>
+      <svg class="cartel__capa cartel__capa--v" viewBox={`0 0 ${logo.apilado.w} ${logo.apilado.h}`} style={`transform-origin:${origen(logo.apilado)}`} aria-hidden="true" focusable="false" data-cartel-capa>
+        <path fill="currentColor" fill-rule="evenodd" d={capa(logo.apilado)} />
+      </svg>
+    </div>
+
+    <div class="cartel__texto envoltura">
+      <div class="cartel__meta">
+        <p class="cartel__antetitulo">Productora de fiestas y tardeos · Bilbao</p>
+        <button class="pausa-btn cartel__pausa" type="button" aria-pressed="false" aria-label="Pausar animaciones" data-pausa>
+          <span class="pausa-btn__pausar"><svg width="0.9em" height="0.9em" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1" width="2.4" height="8" rx=".6" fill="currentColor"/><rect x="6.1" y="1" width="2.4" height="8" rx=".6" fill="currentColor"/></svg> Pausar animaciones</span><span class="pausa-btn__seguir"><svg width="0.9em" height="0.9em" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6a.6.6 0 0 0 .9.5l6.2-3.8a.6.6 0 0 0 0-1L2.9.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg> Reanudar animaciones</span>
+        </button>
+      </div>
+      <div class="cartel__fila">
+        <h1 class="cartel__h1">
+          <span class="sr-only">Salseo, productora de tardeos y fiestas en Bilbao. </span>
+          <span class="cartel-linea">No bailamos salsa.</span>
+          <span class="cartel-linea">Todo lo demás, sí.</span>
+        </h1>
+        <div class="acciones cartel__acciones">
+          <a class="btn" href="/contacto/">Monta tu Salseo <Flecha /></a>
+          <a class="btn btn--hueco" href="/entradas/"><Icono nombre="ticket" /> Próximos Salseos</a>
+        </div>
+      </div>
+    </div>
+    <p class="cartel__baja" aria-hidden="true">Baja, que empieza <Flecha dir="abajo" /></p>
+   </div>
+  </section>
+
+  <div class="cinta" aria-hidden="true">
+    <div class="marquee" style="--dur:38s" data-marquee-veloz>
+      {[0, 1].map((c) => (
+        <div class="marquee__pista" data-copia={c}>
+          {['Tardeos', 'Fiestas de pueblo', 'Salas', 'Grandes eventos', 'Bodas', ...MARCAS_FIESTA].map((t) => (
+            <span class="cinta__item">{t}<span class="cinta__estrella">✦</span></span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- 17:00 · Abren las carpas -->
+  <section class="capitulo manifiesto tema-amarillo seccion" data-desde style="--desde:#df007a" data-capitulo data-hora="17:00" data-momento="abren las carpas" data-color="#f8ae33" aria-labelledby="manifiesto-titulo">
+    <div class="envoltura">
+      <p class="hora">17:00 · Abren las carpas</p>
+      <h2 id="manifiesto-titulo" class="manifiesto__frase" data-palabras>
+        {frase.split(' ').map((p) => <span class="palabra">{p} </span>)}
+      </h2>
+      <div class="manifiesto__rejilla">
+        <div class="manifiesto__texto">
+          <p class="lead">Somos Salseo: productora y promotora de fiestas, nacida en Bilbao. Pensamos la fiesta, la montamos entera y hacemos que funcione.</p>
+          <p>Música, sonido, luces, animación y todo lo que pasa alrededor del escenario. En plazas, en salas, en pabellones y en bodas, de día y de noche. Del Botxo a Donostia y a la costa cántabra.</p>
+          <a class="enlace-flecha" href="/quienes-somos/">Cómo empezó el salseo <Flecha /></a>
+        </div>
+        <div class="manifiesto__fotos">
+          <figure class="foto manifiesto__foto manifiesto__foto--a">
+            <Image src={photocallCorazones} alt="Cuadrilla con sombreros vaqueros rosas y gafas de corazón en el photocall de Salseo" widths={[480, 800, 1100]} sizes="(min-width: 56rem) 34vw, 80vw" data-paralaje="14" />
+          </figure>
+          <figure class="foto manifiesto__foto manifiesto__foto--b">
+            <Image src={carpaCuadrilla} alt="Una cuadrilla grande posando bajo la carpa rotulada de Salseo" widths={[400, 700]} sizes="(min-width: 56rem) 24vw, 55vw" data-paralaje="20" />
+          </figure>
+          <span class="pegatina pegatina--magenta pegatina--redonda manifiesto__peg" style="--giro:12deg" data-pop>Todas las edades</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18:00 · La feria -->
+  <section class="capitulo feria tema-crema" data-desde style="--desde:#f8ae33" data-capitulo data-hora="18:00" data-momento="la feria" data-color="#fff3e3" aria-labelledby="feria-titulo">
+    <div class="feria__pin" data-feria>
+      <div class="feria__cabeza envoltura">
+        <p class="hora">18:00 · La feria</p>
+        <div class="feria__cabeza-fila">
+          <h2 id="feria-titulo">Alrededor del escenario, una feria entera.</h2>
+          <p class="lead">No montamos una cabina y nos vamos. Montamos carpas propias con puestos, para que cada rincón de la fiesta tenga su plan.</p>
+        </div>
+      </div>
+      <div class="feria__ventana" tabindex="0" role="region" aria-label="Los puestos de la feria">
+        <ol class="feria__pista" data-feria-pista>
+          {FERIA.map((p, i) => (
+            <li class="puesto" id={`puesto-${p.id}`}>
+              <figure class="puesto__foto foto">
+                <Image src={p.foto} alt={p.alt} widths={[420, 720, 1000]} sizes="(min-width: 56rem) min(34vw, 32rem), min(78vw, 26rem)" loading="lazy" data-puesto-img />
+              </figure>
+              <div class="puesto__texto">
+                <span class="puesto__n">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{p.nombre}</h3>
+                <p>{p.texto}</p>
+              </div>
+              <span class:list={['pegatina', 'puesto__peg', { 'pegatina--magenta': i % 2 === 0 }]} style={`--giro:${i % 2 ? 7 : -8}deg`}>{p.pegatina}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 19:30 · Todo encaja -->
+  <section class="capitulo encaja tema-magenta seccion" data-desde style="--desde:#fff3e3" data-capitulo data-hora="19:30" data-momento="sube el ritmo" data-color="#df007a" aria-labelledby="encaja-titulo">
+    <div class="envoltura">
+      <p class="hora">19:30 · Sube el ritmo</p>
+      <div class="encaja__cabeza">
+        <h2 id="encaja-titulo">Nada va por separado.</h2>
+        <p class="lead">Producción integral, o sea: lo que suena, lo que se ve y lo que pasa sale del mismo equipo. Por eso encaja. Y cuando encaja, se nota.</p>
+      </div>
+      <ol class="encaja__pila">
+        {PRODUCCION.map((p, i) => (
+          <li class={`carta carta--${i % 3}`} style={`--i:${i}`} data-carta>
+            <div class="carta__texto">
+              <span class="carta__n">{p.n}</span>
+              <h3>{p.nombre}</h3>
+              <p>{p.texto}</p>
+            </div>
+            <figure class="carta__foto foto">
+              <Image src={FOTOS_ENCAJA[i].foto} alt={FOTOS_ENCAJA[i].alt} widths={[480, 800, 1100]} sizes="(min-width: 56rem) 44vw, 88vw" />
+            </figure>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 21:00 · Se llena la pista -->
+  <section class="capitulo pista tema-noche seccion" data-desde style="--desde:#df007a" data-capitulo data-hora="21:00" data-momento="pista llena" data-color="#150a1e" aria-labelledby="pista-titulo">
+    <div class="envoltura">
+      <p class="hora">21:00 · Se llena la pista</p>
+      <h2 id="pista-titulo" class="pista__titulo">Y de repente, <span class="subrayado">miles</span>.</h2>
+
+      <article class="noche noche--bec" aria-labelledby="noche-bec">
+        <figure class="foto noche__foto" data-obturador>
+          <Image src={megaPista} alt="El público del Mega Salseo bailando bajo luces naranjas en el BEC" widths={[700, 1200, 1880]} sizes="(min-width: 88rem) 84rem, 94vw" />
+        </figure>
+        <div class="noche__info">
+          <p class="noche__meta">BEC, Barakaldo · 27 de diciembre de 2025</p>
+          <h3 id="noche-bec">Mega Salseo</h3>
+          <p>Nuestra tarde más ambiciosa: erromería, euskera, urbano y tech-house en el mismo cartel, y Bresh para cerrar el año.</p>
+          <ul class="noche__cartel" aria-label="Parte del cartel del Mega Salseo 2025">
+            <li>Los Toldos</li><li>Oxabi</li><li>Mister Kul</li><li>Blessive</li><li>Les Castizos</li><li class="noche__cabeza-cartel">Bresh</li>
+          </ul>
+          <a class="enlace-flecha" href="/diario/mega-salseo-2025-bec/">Leer la crónica <Flecha /></a>
+        </div>
+      </article>
+
+      <div class="noche-duo">
+        <article class="noche noche--sanmames" data-aparece aria-labelledby="noche-sm">
+          <p class="noche__meta">San Mamés, anillo VIP · Diciembre de 2024</p>
+          <p class="noche__cifra" aria-hidden="true">1.000<span class="noche__cifra-txt">agotadas</span></p>
+          <h3 id="noche-sm">Se agotó el 28. Abrimos el 27.</h3>
+          <p>Las 1.000 entradas del tardeo del 28 de diciembre volaron y hubo que abrir el 27 con otras 1.000. Con Moma, en el anillo VIP.</p>
+        </article>
+        <article class="noche noche--fanzone" data-aparece style="--retardo:.1s" aria-labelledby="noche-fz">
+          <figure class="foto noche__foto-mini">
+            <Image src={fanzone} alt="Carpas de Salseo en la Fan Zone de Miribilla, junto a los coches de Nissan" widths={[480, 800]} sizes="(min-width: 56rem) 40vw, 90vw" />
+          </figure>
+          <p class="noche__meta">Bilbao Arena, Miribilla · 29 de abril de 2026</p>
+          <h3 id="noche-fz">La previa de una final europea</h3>
+          <p>Palomitas, algodón de azúcar y maquillaje en la Fan Zone de la final de la FIBA Europe Cup entre el Bilbao Basket y el PAOK.</p>
+          <a class="enlace-flecha" href="/diario/fan-zone-bilbao-basket-miribilla/">Cómo fue <Flecha /></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 22:30 · ¿Dónde lo montamos? -->
+  <section class="capitulo donde tema-noche seccion" id="donde" data-capitulo data-hora="22:30" data-momento="¿dónde lo montamos?" data-color="#150a1e" aria-labelledby="donde-titulo">
+    <div class="envoltura">
+      <p class="hora">22:30 · ¿Dónde lo montamos?</p>
+      <h2 id="donde-titulo" class="donde__titulo">Plaza, sala, pabellón o jardín.</h2>
+      <ul class="puertas" data-puertas>
+        {PUERTAS.map((p, i) => (
+          <li class="puerta">
+            <a href={p.href} class="puerta__enlace" data-puerta={i}>
+              <span class="puerta__n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="puerta__nombre">{p.nombre}</span>
+              <span class="puerta__bajada">{p.bajada}</span>
+              <span class="puerta__flecha"><Flecha dir="diagonal" /></span>
+              <Image class="puerta__mini" src={p.foto} alt="" widths={[480, 800, 1200]} sizes="(min-width: 88rem) 81rem, 92vw" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="puertas__flotante" data-puertas-flotante aria-hidden="true">
+      {PUERTAS.map((p) => (
+        <Image src={p.foto} alt="" widths={[480]} sizes="22rem" loading="lazy" />
+      ))}
+    </div>
+  </section>
+
+  <!-- 23:30 · Ya han pasado por Salseo -->
+  <section class="capitulo pasado tema-noche seccion" data-capitulo data-hora="23:30" data-momento="lo que se cuenta" data-color="#150a1e" aria-labelledby="pasado-titulo">
+    <div class="envoltura">
+      <p class="hora">23:30 · Lo que se cuenta</p>
+      <h2 id="pasado-titulo" class="pasado__titulo">Ya han pasado por Salseo.</h2>
+    </div>
+    <div class="pasado__logos"><Logos /></div>
+    <div class="envoltura">
+      <div class="pasado__salseos">
+        <div class="pasado__intro">
+          <h3>Salseos verídicos</h3>
+          <p>Todo lo que viene ahora es verdad. Y hay fotos.</p>
+          <figure class="foto pasado__foto" data-obturador>
+            <Image src={sombrero} alt="Sombrero vaquero rosa con lentejuelas y un pañuelo sobre la mesa del photocall" widths={[400, 700]} sizes="(min-width: 56rem) 26vw, 80vw" />
+          </figure>
+        </div>
+        <Salseos />
+      </div>
+    </div>
+  </section>
+
+  <CtaFinal desde="#150a1e" />
+</Base>
+
+<script>
+  import '../scripts/portada.ts';
+</script>
+
+<style>
+  /* ---------- Cartel ---------- */
+  /* El cartel mide una pantalla; con movimiento, mide más y su interior se queda fijo (sticky) mientras la
+     cámara entra por la E. Sticky en vez de «pin»: no se recoloca nada en el DOM y no hay saltos al cargar. */
+  .cartel {
+    position: relative;
+    color: var(--crema);
+    background: var(--magenta);
+    isolation: isolate;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .cartel {
+      height: 210svh;
+    }
+  }
+  .cartel__fijo {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 34rem;
+    overflow: hidden;
+  }
+  @media (max-height: 34rem) {
+    .cartel__fijo {
+      min-height: 0;
+    }
+  }
+  .cartel__escena {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .cartel__video {
+    position: absolute;
+    inset: 0;
+    background: var(--noche);
+  }
+  .cartel__video img,
+  .cartel__video video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cartel__video video {
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+  .cartel__video video:global(.is-rodando) {
+    opacity: 1;
+  }
+  .cartel__velo {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(21 10 30 / 0.35) 0%, transparent 30%, transparent 45%, rgb(21 10 30 / 0.85) 100%);
+  }
+  .cartel__capa {
+    position: relative;
+    z-index: 1;
+    width: min(92vw, 150svh);
+    height: auto;
+    overflow: visible;
+    color: var(--magenta);
+    margin-top: -12svh;
+  }
+  .cartel__capa--v {
+    display: none;
+  }
+  @media (max-aspect-ratio: 4/5) {
+    .cartel__capa--h {
+      display: none;
+    }
+    .cartel__capa--v {
+      display: block;
+      width: min(74vw, 38svh);
+      margin-top: -30svh;
+    }
+    .cartel__antetitulo {
+      font-size: 0.75rem;
+    }
+  }
+  .cartel__texto {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 2;
+    padding-bottom: clamp(4.5rem, 9svh, 6rem);
+  }
+  .cartel__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .cartel__antetitulo {
+    font-weight: 700;
+    font-size: var(--t-small);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blanco);
+  }
+  .cartel__pausa {
+    color: var(--blanco);
+    min-height: 2.25rem;
+    font-size: 0.8rem;
+  }
+  .cartel__fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+  }
+  .cartel__h1 {
+    font-size: clamp(2.4rem, 6.2vw, 6rem);
+    color: var(--crema);
+  }
+  /* la segunda línea va como pegatina: legible igual sobre el magenta que sobre el vídeo */
+  .cartel__h1 .cartel-linea:last-child {
+    display: inline-block;
+    margin-top: 0.12em;
+    padding: 0.06em 0.22em 0.1em;
+    border-radius: 0.18em;
+    background: var(--amarillo);
+    color: var(--tinta);
+    rotate: -2deg;
+  }
+  .cartel__baja {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    bottom: 1.1rem;
+    color: var(--blanco);
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-weight: 700;
+    font-size: var(--t-small);
+  }
+  .cartel__baja :global(.flecha) {
+    animation: bota 1.4s var(--ease-rebote) infinite;
+  }
+  @keyframes bota {
+    50% {
+      translate: 0 0.3em;
+    }
+  }
+  @media (max-width: 40rem) {
+    .cartel__acciones {
+      width: 100%;
+    }
+    .cartel__acciones .btn {
+      flex: 1 1 auto;
+    }
+    .cartel__baja {
+      display: none;
+    }
+  }
+
+  /* ---------- Cinta ---------- */
+  .cinta {
+    position: relative;
+    z-index: 3;
+    margin-block: -1.6rem;
+    padding-block: 0.9rem;
+    background: var(--noche);
+    color: var(--amarillo);
+    transform: rotate(-2deg) scale(1.04);
+    box-shadow: 0 1rem 2rem -1rem rgb(21 10 30 / 0.5);
+  }
+  .cinta__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5rem;
+    font-weight: 800;
+    font-stretch: 80%;
+    font-size: clamp(1.4rem, 3vw, 2.4rem);
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .cinta__estrella {
+    color: var(--magenta);
+  }
+
+  /* ---------- 17:00 Manifiesto ---------- */
+  .manifiesto {
+    padding-top: clamp(7rem, 14vw, 12rem);
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+    overflow: hidden;
+  }
+  .manifiesto__frase {
+    font-size: var(--t-h1);
+    max-width: 14ch;
+    margin-block: 1.5rem clamp(3rem, 7vw, 6rem);
+  }
+  .manifiesto__rejilla {
+    display: grid;
+    gap: 3rem;
+  }
+  @media (min-width: 56rem) {
+    .manifiesto__rejilla {
+      grid-template-columns: 1fr 1.15fr;
+      align-items: start;
+    }
+  }
+  .manifiesto__texto {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    max-width: 36rem;
+  }
+  .manifiesto__fotos {
+    position: relative;
+    min-height: clamp(26rem, 52vw, 44rem);
+  }
+  .manifiesto__foto {
+    position: absolute;
+    border-radius: var(--radio-l);
+  }
+  .manifiesto__foto--a {
+    inset: 0 18% 18% 0;
+  }
+  .manifiesto__foto--b {
+    width: 46%;
+    aspect-ratio: 4 / 3;
+    right: 0;
+    bottom: 0;
+    outline: 6px solid var(--amarillo);
+  }
+  .manifiesto__peg {
+    position: absolute;
+    top: -1.5rem;
+    right: 8%;
+  }
+
+  /* ---------- 18:00 Feria ---------- */
+  .feria__pin {
+    padding-block: clamp(5rem, 10vw, 8rem) clamp(3rem, 6vw, 5rem);
+  }
+  .feria__cabeza-fila {
+    display: grid;
+    gap: 1.25rem 3rem;
+    margin-top: 1rem;
+  }
+  @media (min-width: 64rem) {
+    .feria__cabeza-fila {
+      grid-template-columns: 1.3fr 1fr;
+      align-items: end;
+    }
+  }
+  .feria h2 {
+    font-size: var(--t-h2);
+    max-width: 16ch;
+  }
+  .feria__ventana {
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .feria__ventana::-webkit-scrollbar {
+    display: none;
+  }
+  /* sin fijar (reducir movimiento o sin JS) y con sitio: los puestos en rejilla, todos a la vista */
+  @media (min-width: 40rem) {
+    :global(html:not(.feria-fijada)) .feria__ventana {
+      overflow: visible;
+    }
+    :global(html:not(.feria-fijada)) .feria__pista {
+      width: auto;
+      flex-wrap: wrap;
+    }
+  }
+  /* fijada: la feria ocupa exactamente una pantalla y las fichas caben enteras */
+  :global(html.feria-fijada) .feria__pin {
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding-block: clamp(5.5rem, 12svh, 7rem) clamp(1.25rem, 4svh, 2.5rem);
+  }
+  :global(html.feria-fijada) .feria h2 {
+    font-size: clamp(2rem, 4.6vw, 4.25rem);
+  }
+  :global(html.feria-fijada) .feria__ventana {
+    flex: 1;
+    min-height: 0;
+    overflow: visible;
+    margin-top: clamp(1.25rem, 3.5svh, 2.5rem);
+  }
+  :global(html.feria-fijada) .feria__pista {
+    height: 100%;
+  }
+  :global(html.feria-fijada) .puesto {
+    height: 100%;
+    grid-template-rows: minmax(0, 1fr) auto;
+    margin-top: 0;
+  }
+  :global(html.feria-fijada) .puesto__foto {
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+  :global(html.feria-fijada) .puesto__texto p {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .feria__pista {
+    display: flex;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    width: max-content;
+    padding-inline: var(--gutter);
+    list-style: none;
+    margin: 0;
+  }
+  .puesto {
+    position: relative;
+    width: clamp(17rem, 78vw, 26rem);
+    scroll-snap-align: center;
+    display: grid;
+    gap: 1.1rem;
+  }
+  @media (min-width: 56rem) {
+    .puesto {
+      width: clamp(24rem, 34vw, 32rem);
+    }
+    .puesto:nth-child(even) {
+      margin-top: 4rem;
+    }
+  }
+  .puesto__foto {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radio-l);
+  }
+  .puesto__foto img {
+    scale: 1.15;
+  }
+  .puesto__n {
+    font-weight: 800;
+    color: var(--tinta);
+    font-variant-numeric: tabular-nums;
+  }
+  .puesto h3 {
+    font-size: var(--t-h3);
+    margin-block: 0.2rem 0.5rem;
+  }
+  .puesto p {
+    max-width: 34ch;
+  }
+  .puesto__peg {
+    position: absolute;
+    top: 1rem;
+    right: -0.5rem;
+  }
+
+  /* ---------- 19:30 Todo encaja ---------- */
+  .encaja__cabeza {
+    display: grid;
+    gap: 1.25rem 3rem;
+    margin-block: 1rem clamp(2.5rem, 6vw, 4rem);
+  }
+  @media (min-width: 64rem) {
+    .encaja__cabeza {
+      grid-template-columns: 1.2fr 1fr;
+      align-items: end;
+    }
+  }
+  .encaja h2 {
+    font-size: var(--t-h1);
+    color: var(--crema);
+  }
+  .encaja__pila {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+  .carta {
+    position: sticky;
+    top: calc(5.5rem + var(--i) * 1.1rem);
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1rem, 2.5vw, 1.75rem);
+    border-radius: var(--radio-l);
+    transform-origin: 50% 0;
+    box-shadow: 0 -1.5rem 3rem -1.5rem rgb(21 10 30 / 0.35);
+  }
+  @media (min-width: 56rem) {
+    .carta {
+      grid-template-columns: 1fr 1.1fr;
+      align-items: stretch;
+      height: min(32rem, calc(100svh - 9rem));
+    }
+  }
+  .carta--0 {
+    background: var(--crema);
+    color: var(--tinta);
+  }
+  .carta--1 {
+    background: var(--amarillo);
+    color: var(--tinta);
+  }
+  .carta--2 {
+    background: var(--noche);
+    color: var(--crema);
+  }
+  .carta__texto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: clamp(0.5rem, 2vw, 1.5rem);
+  }
+  .carta__n {
+    font-weight: 800;
+    font-size: var(--t-lead);
+    font-variant-numeric: tabular-nums;
+  }
+  .carta h3 {
+    font-size: var(--t-h2);
+    margin-top: auto;
+  }
+  .carta p {
+    font-size: var(--t-lead);
+    line-height: 1.4;
+    max-width: 30ch;
+  }
+  .carta__foto {
+    aspect-ratio: 16 / 10;
+  }
+  .carta__foto img {
+    position: absolute;
+    inset: 0;
+  }
+  @media (min-width: 56rem) {
+    .carta__foto {
+      aspect-ratio: auto;
+      height: 100%;
+    }
+  }
+
+  /* ---------- 21:00 Pista ---------- */
+  .pista__titulo {
+    font-size: var(--t-h1);
+    margin-block: 1rem clamp(2.5rem, 6vw, 4rem);
+  }
+  .subrayado {
+    color: var(--amarillo);
+  }
+  .noche {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .noche__foto {
+    aspect-ratio: 1880 / 750;
+    border-radius: var(--radio-l);
+  }
+  @media (max-width: 40rem) {
+    .noche__foto {
+      aspect-ratio: 4 / 3;
+    }
+  }
+  .noche__info {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+  @media (min-width: 64rem) {
+    .noche--bec .noche__info {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 3rem;
+    }
+    .noche--bec .noche__info > :is(.noche__meta, h3, p) {
+      grid-column: 1;
+    }
+    .noche__cartel {
+      grid-column: 2;
+      grid-row: 1 / span 4;
+    }
+  }
+  .noche__meta {
+    font-size: var(--t-small);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--amarillo);
+  }
+  .noche h3 {
+    font-size: var(--t-h2);
+  }
+  .noche p:not(.noche__meta):not(.noche__cifra) {
+    max-width: 44ch;
+    font-size: var(--t-lead);
+    line-height: 1.45;
+  }
+  .noche__cartel {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 0.1em 0.45em;
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: clamp(1.8rem, 4vw, 3.4rem);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .noche__cartel li:not(:last-child)::after {
+    content: '·';
+    margin-left: 0.45em;
+    color: var(--magenta);
+  }
+  .noche__cabeza-cartel {
+    flex-basis: 100%;
+    font-size: 1.9em;
+    color: var(--amarillo);
+    line-height: 0.95;
+  }
+  .noche-duo {
+    display: grid;
+    gap: 1rem;
+    margin-top: clamp(3rem, 7vw, 5rem);
+  }
+  @media (min-width: 56rem) {
+    .noche-duo {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .noche-duo .noche {
+    align-content: start;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-radius: var(--radio-l);
+    background: var(--noche-2);
+  }
+  .noche-duo h3 {
+    font-size: var(--t-h3);
+  }
+  .noche--sanmames {
+    background: var(--amarillo) !important;
+    color: var(--tinta);
+  }
+  .noche--sanmames .noche__meta {
+    color: var(--tinta);
+  }
+  .noche__cifra {
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: clamp(4rem, 11vw, 9rem);
+    line-height: 0.85;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .noche__cifra-txt {
+    display: block;
+    margin-top: 0.15em;
+    font-size: 0.32em;
+    letter-spacing: 0;
+    color: var(--magenta-hondo);
+  }
+  .noche__foto-mini {
+    aspect-ratio: 16 / 10;
+  }
+
+  /* ---------- 22:30 Puertas ---------- */
+  .donde__titulo {
+    font-size: var(--t-h2);
+    margin-block: 1rem clamp(2rem, 5vw, 3.5rem);
+    max-width: 14ch;
+  }
+  .puertas {
+    list-style: none;
+    padding: 0;
+    border-top: 1px solid var(--linea);
+  }
+  .puerta__enlace {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.4rem 1.25rem;
+    padding-block: clamp(1.25rem, 3vw, 2.25rem);
+    border-bottom: 1px solid var(--linea);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .puerta__n {
+    font-weight: 700;
+    color: var(--amarillo);
+    font-variant-numeric: tabular-nums;
+    align-self: start;
+    padding-top: 0.6em;
+  }
+  .puerta__nombre {
+    font-weight: 800;
+    font-stretch: 78%;
+    font-size: clamp(2.5rem, 8vw, 7rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    transition: transform 0.5s var(--ease-out), color 0.3s;
+  }
+  .puerta__bajada {
+    grid-column: 2;
+    max-width: 44ch;
+    color: color-mix(in srgb, var(--crema) 80%, transparent);
+  }
+  .puerta__flecha {
+    grid-row: 1;
+    grid-column: 3;
+    display: grid;
+    place-items: center;
+    width: clamp(3rem, 6vw, 4.5rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    font-size: 1.4rem;
+    transition: background-color 0.3s, color 0.3s, transform 0.5s var(--ease-rebote);
+  }
+  .puerta__mini {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .puerta__enlace:hover .puerta__nombre {
+      color: var(--amarillo);
+      transform: translateX(0.4em);
+    }
+    .puerta__enlace:hover .puerta__flecha {
+      background: var(--amarillo);
+      color: var(--tinta);
+      border-color: var(--amarillo);
+      transform: rotate(45deg);
+    }
+  }
+  @media (hover: none), (pointer: coarse) {
+    .puerta__mini {
+      display: block;
+      grid-column: 1 / -1;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: var(--radio);
+      margin-top: 0.75rem;
+    }
+  }
+  .puertas__flotante {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 5;
+    width: 22rem;
+    aspect-ratio: 4 / 3;
+    pointer-events: none;
+    border-radius: var(--radio);
+    overflow: hidden;
+    opacity: 0;
+    scale: 0.6;
+    transition: opacity 0.3s, scale 0.45s var(--ease-rebote);
+  }
+  .puertas__flotante.is-activo {
+    opacity: 1;
+    scale: 1;
+  }
+  .puertas__flotante img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .puertas__flotante img.is-activa {
+    opacity: 1;
+  }
+  @media (hover: none), (pointer: coarse) {
+    .puertas__flotante {
+      display: none;
+    }
+  }
+
+  /* ---------- 23:30 Lo que se cuenta ---------- */
+  .pasado__titulo {
+    font-size: var(--t-h2);
+    margin-block: 1rem clamp(2rem, 5vw, 3.5rem);
+  }
+  .pasado__logos {
+    margin-bottom: clamp(4rem, 9vw, 7rem);
+  }
+  .pasado__salseos {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 64rem) {
+    .pasado__salseos {
+      grid-template-columns: 0.8fr 2fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .pasado__intro {
+      position: sticky;
+      top: 7rem;
+    }
+  }
+  .pasado__intro h3 {
+    font-size: var(--t-h2);
+    color: var(--amarillo);
+  }
+  .pasado__intro p {
+    margin-block: 0.75rem 1.5rem;
+    font-size: var(--t-lead);
+  }
+  .pasado__foto {
+    aspect-ratio: 4 / 5;
+    max-width: 22rem;
+    border-radius: var(--radio-l);
+  }
+</style>

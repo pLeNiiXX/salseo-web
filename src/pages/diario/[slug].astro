@@ -1,0 +1,98 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Flecha from '../../components/Flecha.astro';
+import CtaFinal from '../../components/CtaFinal.astro';
+import { abs } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const entradas = await getCollection('diario');
+  return entradas.map((e) => ({ params: { slug: e.id }, props: { e } }));
+}
+const { e } = Astro.props;
+const { Content } = await render(e);
+const path = `/diario/${e.id}/`;
+const fmt = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
+const fecha = e.data.fecha.toISOString().slice(0, 10);
+const og = await getImage({ src: e.data.portada, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 });
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': abs(path) + '#cronica',
+    headline: e.data.titulo,
+    description: e.data.descripcion,
+    datePublished: fecha,
+    inLanguage: 'es-ES',
+    author: { '@id': abs('/#salseo') },
+    publisher: { '@id': abs('/#salseo') },
+    mainEntityOfPage: abs(path),
+    image: abs(og.src),
+    about: {
+      '@type': 'Event',
+      name: e.data.titulo.split(':')[0],
+      startDate: fecha,
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: { '@type': 'Place', name: e.data.recinto, address: { '@type': 'PostalAddress', addressLocality: e.data.lugar, addressCountry: 'ES' } },
+      ...(e.data.organizaSalseo ? { organizer: { '@id': abs('/#salseo') } } : {}),
+    },
+  },
+];
+---
+<Base title={e.data.titulo.length > 55 ? e.data.titulo : `${e.data.titulo} · Salseo`} description={e.data.descripcion} path={path} ogType="article" ogImage={og.src} ogImageAlt={e.data.portadaAlt} pageType="WebPage" crumbs={[{ name: 'Diario', path: '/diario/' }, { name: e.data.titulo, path }]} schema={schema}>
+  <article class="articulo tema-crema">
+    <header class="envoltura articulo__cabeza">
+      <a class="enlace-flecha articulo__volver" href="/diario/"><Flecha dir="derecha" /> Diario</a>
+      <p class="hora">{e.data.recinto} · <time datetime={fecha}>{fmt.format(e.data.fecha)}</time></p>
+      <h1>{e.data.titulo}</h1>
+      <p class="lead">{e.data.entradilla}</p>
+    </header>
+    <figure class="articulo__portada envoltura">
+      <div class="foto"><Image src={e.data.portada} alt={e.data.portadaAlt} widths={[640, 1100, 1600, 2000]} sizes="(min-width: 88rem) 84rem, 94vw" loading="eager" fetchpriority="high" style={`view-transition-name: portada-${e.id}`} /></div>
+    </figure>
+    <div class="envoltura articulo__cuerpo texto">
+      <Content />
+    </div>
+  </article>
+  <CtaFinal hora={false} />
+</Base>
+
+<style>
+  .articulo {
+    padding-block: clamp(8rem, 16vw, 11rem) clamp(4rem, 8vw, 7rem);
+  }
+  .articulo__cabeza {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  .articulo__volver :global(.flecha) {
+    rotate: 180deg !important;
+  }
+  .articulo h1 {
+    font-size: var(--t-h1);
+    max-width: 16ch;
+  }
+  .articulo__portada {
+    margin-block: clamp(2.5rem, 6vw, 4rem);
+  }
+  .articulo__portada .foto {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radio-l);
+  }
+  .articulo__cuerpo {
+    font-size: 1.15rem;
+    line-height: 1.65;
+    max-width: 44rem;
+    padding-inline: var(--gutter);
+    margin-inline: auto;
+  }
+  .articulo__cuerpo :global(h2) {
+    font-size: var(--t-h3);
+    margin-top: 2.5rem;
+  }
+  .articulo__cuerpo :global(strong) {
+    color: var(--magenta-hondo);
+  }
+</style>

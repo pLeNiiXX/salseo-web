@@ -1,0 +1,279 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Flecha from '../components/Flecha.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { PROXIMOS, SITE, MARCAS_FIESTA } from '../data/site';
+import { abs } from '../lib/seo';
+
+import photocallCorazones from '../assets/fotos/photocall-corazones.jpg';
+
+const path = '/entradas/';
+const title = 'Entradas y listas · Próximos Salseos';
+const description =
+  'Próximos tardeos y fiestas de Salseo en Bilbao, Donostia y la costa: entradas y listas en Fourvenues. No te quedes fuera.';
+
+const fmtDia = new Intl.DateTimeFormat('es-ES', { weekday: 'long', timeZone: 'Europe/Madrid' });
+const fmtFecha = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', timeZone: 'Europe/Madrid' });
+// datos estructurados solo para las fechas verificadas en Fourvenues y aún por llegar
+const hoy = new Date().toISOString().slice(0, 10);
+const schema = PROXIMOS.filter((e) => 'verificado' in e && e.verificado && e.fecha >= hoy).map((e) => ({
+  '@type': 'Event',
+  name: e.nombre,
+  startDate: 'inicio' in e ? e.inicio : e.fecha,
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: { '@type': 'Place', name: e.nombre.split(' × ')[0], address: { '@type': 'PostalAddress', addressLocality: e.lugar, addressCountry: 'ES' } },
+  organizer: { '@id': abs('/#salseo') },
+  offers: { '@type': 'Offer', url: e.url, availability: 'https://schema.org/InStock' },
+}));
+const eventos = PROXIMOS.map((e) => {
+  const d = new Date(`${e.fecha}T12:00:00+02:00`);
+  return { ...e, dia: fmtDia.format(d), corto: fmtFecha.format(d).replace('.', '') };
+});
+---
+<Base title={title} description={description} path={path} crumbs={[{ name: 'Entradas', path }]} ogImage="/og/entradas.jpg" schema={schema}>
+  <section class="ent-hero tema-magenta">
+    <div class="envoltura ent-hero__rejilla">
+      <div class="ent-hero__texto">
+        <p class="hora">Entradas y listas</p>
+        <h1>No te quedes fuera del próximo.</h1>
+        <p class="lead">Consulta los próximos Salseos y pilla entrada o apúntate a lista antes de que se llene. En San Mamés, por ejemplo, se llenó.</p>
+        <div class="acciones">
+          <a class="btn" href={SITE.entradas} rel="noopener" target="_blank"><Icono nombre="ticket" /> Salseo Bilbao en Fourvenues</a>
+          <a class="btn btn--hueco" href={SITE.entradasBig} rel="noopener" target="_blank">Salseo Big Events <Flecha dir="diagonal" /></a>
+        </div>
+      </div>
+      <figure class="foto ent-hero__foto">
+        <Image src={photocallCorazones} alt="Cuadrilla con sombreros vaqueros rosas y gafas de corazón en el photocall de Salseo" widths={[480, 800, 1100]} sizes="(min-width: 56rem) 40vw, 90vw" loading="eager" fetchpriority="high" />
+        <span class="pegatina ent-hero__peg" style="--giro:-8deg">Tú, la próxima foto</span>
+      </figure>
+    </div>
+  </section>
+
+  <section class="tema-noche seccion" aria-labelledby="proximos-titulo">
+    <div class="envoltura">
+      <p class="hora">Lo próximo</p>
+      <h2 id="proximos-titulo" class="prox__titulo">En la agenda</h2>
+      <ol class="prox" data-proximos>
+        {eventos.map((e) => (
+          <li class="prox__item" data-fecha={e.fecha}>
+            <a href={e.url} rel="noopener" target="_blank" class="prox__enlace">
+              <span class="prox__fecha"><span class="prox__corto">{e.corto}</span><span class="prox__dia">{e.dia}</span></span>
+              <span class="prox__nombre">{e.nombre}</span>
+              <span class="prox__lugar">{e.lugar}{e.horario && ` · ${e.horario}`}</span>
+              <span class="prox__cta">Entradas <Flecha dir="diagonal" /></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <p class="prox__vacio" data-proximos-vacio hidden>Ahora mismo estamos preparando las próximas fechas. Salen primero en Fourvenues y en Instagram.</p>
+      <p class="prox__nota">Las fechas, horarios y precios definitivos están siempre en Fourvenues. Anunciamos cada fiesta en <a href={SITE.instagram} rel="noopener">{SITE.instagramHandle}</a> y <a href={SITE.instagramDonosti} rel="noopener">@salseodonosti</a>.</p>
+    </div>
+  </section>
+
+  <section class="tema-amarillo seccion" aria-labelledby="como-titulo">
+    <div class="envoltura como">
+      <h2 id="como-titulo">¿Entrada o lista?</h2>
+      <div class="como__cols">
+        <div>
+          <h3>Entrada</h3>
+          <p>La compras en Fourvenues y te llega al móvil. En la puerta la enseñas y a bailar.</p>
+        </div>
+        <div>
+          <h3>Lista</h3>
+          <p>En algunas fiestas puedes apuntarte a lista. Se cierra cuando se llena, así que mejor no esperar al último momento.</p>
+        </div>
+      </div>
+      <ul class="como__marcas" aria-label="Nuestras fiestas">
+        {MARCAS_FIESTA.map((m) => <li>{m}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <CtaFinal titulo="¿Y si el próximo lo montamos contigo?" hora={false} />
+</Base>
+
+<script>
+  // Las fechas que ya han pasado se ocultan solas; si no queda ninguna, se avisa.
+  const hoy = new Date().toISOString().slice(0, 10);
+  const items = document.querySelectorAll<HTMLElement>('[data-proximos] [data-fecha]');
+  let quedan = 0;
+  items.forEach((li) => {
+    if ((li.dataset.fecha ?? '') < hoy) li.hidden = true;
+    else quedan++;
+  });
+  if (!quedan) document.querySelector<HTMLElement>('[data-proximos-vacio]')?.removeAttribute('hidden');
+</script>
+
+<style>
+  .ent-hero {
+    padding-block: clamp(8rem, 16vw, 11rem) clamp(4rem, 8vw, 6rem);
+  }
+  .ent-hero__rejilla {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (min-width: 56rem) {
+    .ent-hero__rejilla {
+      grid-template-columns: 1.2fr 1fr;
+    }
+  }
+  .ent-hero__texto {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+  .ent-hero h1 {
+    font-size: var(--t-h1);
+    color: var(--crema);
+  }
+  .ent-hero__foto {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: visible;
+    background: none;
+  }
+  .ent-hero__foto img {
+    border-radius: var(--radio-l);
+    rotate: 2deg;
+  }
+  .ent-hero__peg {
+    position: absolute;
+    left: -1rem;
+    bottom: -1rem;
+  }
+  .prox__titulo {
+    font-size: var(--t-h2);
+    margin-block: 1rem 2rem;
+  }
+  .prox {
+    list-style: none;
+    padding: 0;
+    border-top: 1px solid var(--linea);
+  }
+  .prox__enlace {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem 1.5rem;
+    align-items: center;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--linea);
+    text-decoration: none;
+    transition: background-color 0.3s;
+  }
+  @media (min-width: 56rem) {
+    .prox__enlace {
+      grid-template-columns: 9rem 1fr auto auto;
+      gap: 2rem;
+    }
+  }
+  .prox__enlace:hover {
+    background: var(--noche-2);
+  }
+  .prox__fecha {
+    display: grid;
+    grid-row: span 2;
+    place-items: center;
+    width: 6.5rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--amarillo);
+    color: var(--tinta);
+    text-align: center;
+    line-height: 1;
+  }
+  @media (min-width: 56rem) {
+    .prox__fecha {
+      grid-row: auto;
+    }
+  }
+  .prox__corto {
+    font-weight: 800;
+    font-stretch: 80%;
+    font-size: 1.6rem;
+    align-self: end;
+  }
+  .prox__dia {
+    font-size: 0.8rem;
+    font-weight: 600;
+    align-self: start;
+    margin-top: 0.3rem;
+  }
+  .prox__nombre {
+    font-weight: 800;
+    font-stretch: 78%;
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    line-height: 1;
+  }
+  .prox__lugar {
+    color: color-mix(in srgb, var(--crema) 80%, transparent);
+    font-weight: 600;
+  }
+  .prox__cta {
+    display: none;
+  }
+  @media (min-width: 56rem) {
+    .prox__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      padding: 0.7rem 1.2rem;
+      border-radius: 999px;
+      background: var(--magenta);
+      color: var(--blanco);
+      font-weight: 700;
+    }
+  }
+  .prox__vacio {
+    font-size: var(--t-lead);
+    padding-block: 2rem;
+  }
+  .prox__nota {
+    margin-top: 1.5rem;
+    color: color-mix(in srgb, var(--crema) 80%, transparent);
+    max-width: 60ch;
+  }
+  .prox__nota a {
+    color: var(--amarillo);
+  }
+  .como h2 {
+    font-size: var(--t-h2);
+    margin-bottom: 2rem;
+  }
+  .como__cols {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 48rem) {
+    .como__cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .como__cols h3 {
+    font-size: var(--t-h3);
+    margin-bottom: 0.6rem;
+  }
+  .como__cols p {
+    font-size: var(--t-lead);
+    line-height: 1.4;
+    max-width: 38ch;
+  }
+  .como__marcas {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 2.5rem;
+  }
+  .como__marcas li {
+    padding: 0.5em 1em;
+    border-radius: 999px;
+    background: var(--noche);
+    color: var(--amarillo);
+    font-weight: 700;
+  }
+</style>

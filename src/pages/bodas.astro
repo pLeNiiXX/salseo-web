@@ -1,0 +1,207 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import Icono from '../components/Icono.astro';
+import Flecha from '../components/Flecha.astro';
+import { wa } from '../data/site';
+
+import palomitasChica from '../assets/fotos/palomitas-chica.jpg';
+import algodon from '../assets/fotos/algodon-azucar.jpg';
+import photocallVaqueras from '../assets/fotos/photocall-vaqueras.jpg';
+import dossier from '../assets/fotos/bodas-dossier.jpg';
+
+const path = '/bodas/';
+const title = 'Música y fiesta para bodas en Bilbao y Bizkaia · Salseo';
+const description =
+  'Bodas con personalidad: música para todas las edades, animación, decoración y fiesta pensadas para cada momento del día, de la ceremonia al último baile.';
+const DOSSIER = 'https://drive.google.com/file/d/1z5UQX63oQDuj5B-ftb16mm-6WsLG88CH/view?usp=drive_link';
+
+const momentos = [
+  { n: 'Ceremonia', d: 'La música que acompaña el «sí». Cuidada, a su volumen y en su momento.' },
+  { n: 'Cóctel', d: 'Ambiente para hablar, brindar y reencontrarse, mientras la tarde arranca.' },
+  { n: 'Comida', d: 'La banda sonora de la sobremesa, lista para subir cuando toque.' },
+  { n: 'Fiesta', d: 'Aquí entra Salseo de lleno: música, luces, animación y pista hasta el final.' },
+];
+---
+<Base title={title} description={description} path={path} crumbs={[{ name: 'Bodas', path }]} ogImage="/og/bodas.jpg" ogImageAlt="Invitada con vestido de flores cogiendo palomitas del carrito en un jardín">
+  <PageHero
+    antetitulo="Para bodas"
+    titulo="Que vuestra boda también"
+    remate="dé que hablar."
+    lead="Música para cada momento del día, animación y un photocall hecho para vosotros dos. Vosotros os casáis; del sonido, las luces y la pista nos encargamos nosotros."
+    foto={palomitasChica}
+    alt="Invitada con vestido de flores cogiendo palomitas del carrito en un jardín"
+    foco="50% 30%"
+  >
+    <a class="btn" href={DOSSIER} rel="noopener" target="_blank">Ver el dossier de bodas <Flecha dir="diagonal" /></a>
+    <a class="btn btn--hueco" href={wa('¡Hola, Salseo! Nos casamos y queremos que la fiesta sea vuestra.')} rel="noopener"><Icono nombre="whatsapp" /> Escribirnos</a>
+  </PageHero>
+
+  <section class="tema-crema seccion dia" aria-labelledby="dia-titulo">
+    <div class="envoltura">
+      <p class="hora">El día, por momentos</p>
+      <h2 id="dia-titulo" class="dia__titulo">Del «sí, quiero» al último baile.</h2>
+      <ol class="dia__linea">
+        {momentos.map((m, i) => (
+          <li class="dia__momento" data-aparece style={`--retardo:${i * 0.08}s`}>
+            <span class="dia__punto" aria-hidden="true"></span>
+            <h3>{m.n}</h3>
+            <p>{m.d}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="dia__cierre">Cada momento con su música, su volumen y su luz. El cambio de uno a otro, ni lo notáis.</p>
+    </div>
+  </section>
+
+  <section class="tema-magenta seccion todos" aria-labelledby="todos-titulo">
+    <div class="envoltura todos__rejilla">
+      <div class="todos__texto">
+        <p class="hora">Música para todos</p>
+        <h2 id="todos-titulo">Aquí acaba bailando hasta el primo que dice que no baila.</h2>
+        <p class="lead">Familia, amigos, jóvenes y no tan jóvenes: creamos un ambiente en el que todo el mundo se siente cómodo y acaba en la pista.</p>
+      </div>
+      <figure class="foto todos__a" data-obturador><Image src={photocallVaqueras} alt="Dos amigas con sombreros vaqueros rosas posando en el photocall" widths={[400, 700]} sizes="(min-width: 56rem) 24vw, 45vw" /></figure>
+      <figure class="foto todos__b" data-obturador><Image src={algodon} alt="Algodón de azúcar rosa recién hecho en la máquina" widths={[400, 700]} sizes="(min-width: 56rem) 24vw, 45vw" /></figure>
+      <span class="pegatina pegatina--noche todos__peg" style="--giro:8deg" data-pop>Photocall de pareja</span>
+    </div>
+  </section>
+
+  <section class="tema-crema seccion" aria-labelledby="dossier-titulo">
+    <div class="envoltura dossier">
+      <figure class="dossier__img" data-aparece>
+        <Image src={dossier} alt="Portada del dossier de bodas de Salseo, con una furgoneta decorada con flores" widths={[480, 900]} sizes="(min-width: 56rem) 44vw, 90vw" />
+      </figure>
+      <div class="dossier__texto">
+        <h2 id="dossier-titulo">Todo lo que llevamos a una boda, en un dossier.</h2>
+        <p class="lead">Echadle un ojo y, si os encaja, os preparamos la vuestra.</p>
+        <div class="acciones">
+          <a class="btn btn--magenta" href={DOSSIER} rel="noopener" target="_blank">Abrir el dossier <Flecha dir="diagonal" /></a>
+          <a class="btn btn--hueco" href="/contacto/">Monta tu Salseo</a>
+        </div>
+        <p class="dossier__nota">Porque una boda se recuerda por muchas cosas. Y la fiesta es una de las más importantes.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaFinal titulo="¿Nos invitáis a la vuestra?" mensaje="¡Hola, Salseo! Nos casamos y queremos que la fiesta sea vuestra." hora={false} />
+</Base>
+
+<style>
+  .dia__titulo {
+    font-size: var(--t-h2);
+    max-width: 16ch;
+    margin-block: 1rem clamp(2.5rem, 6vw, 4rem);
+  }
+  .dia__linea {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 2rem;
+    position: relative;
+  }
+  @media (min-width: 56rem) {
+    .dia__linea {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .dia__linea::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0.75rem;
+      height: 3px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--amarillo), var(--magenta));
+    }
+  }
+  .dia__momento {
+    position: relative;
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+  }
+  .dia__punto {
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: var(--magenta);
+    outline: 5px solid var(--crema);
+    margin-bottom: 0.75rem;
+  }
+  .dia__momento:nth-child(-n + 2) .dia__punto {
+    background: var(--amarillo);
+  }
+  .dia__momento h3 {
+    font-size: var(--t-h3);
+  }
+  .dia__cierre {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    font-size: var(--t-lead);
+    max-width: 48ch;
+  }
+  .todos__rejilla {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 56rem) {
+    .todos__rejilla {
+      grid-template-columns: 1.3fr 0.7fr 0.7fr;
+      align-items: end;
+      gap: 1.5rem;
+    }
+  }
+  .todos__texto {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .todos h2 {
+    font-size: var(--t-h2);
+    color: var(--crema);
+  }
+  .todos__a,
+  .todos__b {
+    aspect-ratio: 3 / 4;
+  }
+  .todos__b {
+    margin-bottom: 3rem;
+  }
+  .todos__peg {
+    position: absolute;
+    right: 2%;
+    top: -1rem;
+  }
+  .dossier {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  @media (min-width: 56rem) {
+    .dossier {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+  }
+  .dossier__img img {
+    border-radius: var(--radio-l);
+    box-shadow: 0 2rem 4rem -2rem rgb(21 10 30 / 0.45);
+    rotate: -2deg;
+  }
+  .dossier__texto {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+  .dossier__texto h2 {
+    font-size: var(--t-h2);
+  }
+  .dossier__nota {
+    font-weight: 700;
+    max-width: 40ch;
+  }
+</style>

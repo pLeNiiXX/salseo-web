@@ -1,0 +1,36 @@
+---
+/**
+ * Logo de Salseo en SVG (vectorizado del PNG de su web; ver herramientas/letras.py).
+ * Cada letra es un <path> propio, para poder animarlas por separado.
+ */
+import logo from '../data/logo.json';
+
+interface Props {
+  variante?: 'horizontal' | 'apilado';
+  class?: string;
+  /** Texto accesible; vacío = decorativo */
+  titulo?: string;
+}
+const { variante = 'horizontal', class: cls, titulo = 'Salseo' } = Astro.props;
+const v = logo[variante];
+---
+<svg
+  class:list={['logo', `logo--${variante}`, cls]}
+  viewBox={`0 0 ${v.w} ${v.h}`}
+  role={titulo ? 'img' : undefined}
+  aria-label={titulo || undefined}
+  aria-hidden={titulo ? undefined : 'true'}
+  focusable="false"
+>
+  {v.letras.map((d, i) => <path class="logo__letra" style={`--i:${i}`} fill="currentColor" fill-rule="evenodd" d={d} />)}
+</svg>
+
+<style>
+  .logo {
+    overflow: visible;
+  }
+  .logo__letra {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+/** Salseos verídicos: datos reales contados como cotilleo. */
+import { SALSEOS } from '../data/site';
+---
+<ol class="salseos">
+  {SALSEOS.map((s, i) => (
+    <li class="salseos__item" data-aparece style={`--retardo:${i * 0.06}s`}>
+      <span class="salseos__sello" aria-hidden="true">Verídico</span>
+      <p class="salseos__titular">{s.titular}</p>
+      <p class="salseos__detalle">{s.detalle}</p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .salseos {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  @media (min-width: 52rem) {
+    .salseos {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .salseos__item:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+  .salseos__item {
+    position: relative;
+    padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radio);
+    background: var(--noche-2);
+    border: 1px solid var(--noche-3);
+  }
+  .salseos__sello {
+    display: inline-block;
+    margin-bottom: 0.9rem;
+    padding: 0.35em 0.75em;
+    border: 2px solid var(--amarillo);
+    border-radius: 0.4rem;
+    color: var(--amarillo);
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transform: rotate(-4deg);
+  }
+  .salseos__titular {
+    font-weight: 800;
+    font-stretch: 80%;
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+    line-height: 1.02;
+    color: var(--crema);
+  }
+  .salseos__item:first-child .salseos__titular {
+    font-size: clamp(1.9rem, 4.5vw, 3.6rem);
+  }
+  .salseos__detalle {
+    margin-top: 0.6rem;
+    color: color-mix(in srgb, var(--crema) 78%, transparent);
+    max-width: 52ch;
+  }
+</style>

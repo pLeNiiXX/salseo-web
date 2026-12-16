@@ -1,0 +1,20 @@
+---
+import Legal from '../components/Legal.astro';
+import { SITE } from '../data/site';
+---
+<Legal title="Política de privacidad · Salseo" description="Cómo trata Salseo los datos personales que nos envías." path="/privacidad/" titulo="Privacidad" actualizado="septiembre de 2026">
+  <p>Esta web no tiene formularios que guarden datos en un servidor. Cuando usas «Monta tu Salseo» o cualquier botón de contacto, se abre WhatsApp o tu programa de correo con el mensaje ya escrito, y eres tú quien decide enviarlo.</p>
+  <h2>Información básica</h2>
+  <dl>
+    <dt>Responsable</dt><dd>{SITE.razonSocial}, NIF {SITE.nif}. {SITE.domicilio}. <a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+    <dt>Finalidad</dt><dd>Responder a tu consulta, preparar presupuestos y, si hay acuerdo, prestar y facturar nuestros servicios.</dd>
+    <dt>Legitimación</dt><dd>Tu consentimiento al escribirnos y, en su caso, la ejecución del contrato.</dd>
+    <dt>Destinatarios</dt><dd>No cedemos tus datos a terceros salvo obligación legal o cuando sea necesario para prestar el servicio. Los mensajes por WhatsApp se rigen además por las condiciones de WhatsApp (Meta).</dd>
+    <dt>Conservación</dt><dd>Mientras dure la relación y, después, durante los plazos que marca la ley.</dd>
+    <dt>Derechos</dt><dd>Acceso, rectificación, supresión, limitación, oposición y portabilidad, escribiendo a <a href={`mailto:${SITE.email}`}>{SITE.email}</a> con una copia de un documento que te identifique. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</dd>
+  </dl>
+  <h2>Menores</h2>
+  <p>Si tienes menos de 14 años, necesitas el consentimiento de tu madre, padre o tutor para enviarnos datos personales.</p>
+  <h2>Webs de terceros</h2>
+  <p>Las entradas se venden en Fourvenues y nuestras redes están en Instagram. Cada una tiene su propia política de privacidad, que te recomendamos leer.</p>
+</Legal>

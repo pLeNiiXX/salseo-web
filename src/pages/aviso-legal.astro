@@ -1,0 +1,21 @@
+---
+import Legal from '../components/Legal.astro';
+import { SITE } from '../data/site';
+---
+<Legal title="Aviso legal · Salseo" description="Datos del titular de esta web y condiciones de uso." path="/aviso-legal/" titulo="Aviso legal" actualizado="septiembre de 2026">
+  <p>De conformidad con la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico, te informamos de que esta web es titularidad de:</p>
+  <dl>
+    <dt>Titular</dt><dd>{SITE.razonSocial} («Salseo»)</dd>
+    <dt>NIF</dt><dd>{SITE.nif}</dd>
+    <dt>Domicilio</dt><dd>{SITE.domicilio}</dd>
+    <dt>Teléfono</dt><dd><a href={SITE.telefonoHref}>{SITE.telefono}</a></dd>
+    <dt>Correo</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+  </dl>
+  <h2>Propiedad intelectual e industrial</h2>
+  <p>Los contenidos de esta web, incluidos textos, fotografías, logotipos y diseño, pertenecen a Salseo o a terceros que han autorizado su uso. Se pueden usar con fines de información siempre que se cite su procedencia. Cualquier otro uso requiere autorización previa.</p>
+  <p>Los logotipos de ayuntamientos, recintos, salas y marcas que aparecen en la web pertenecen a sus titulares y se muestran solo para indicar que han trabajado con Salseo.</p>
+  <h2>Responsabilidad</h2>
+  <p>Trabajamos para que la información de esta web esté actualizada, pero las fechas, horarios y precios de los eventos que valen son los publicados en la plataforma de venta de entradas. No nos hacemos responsables del contenido de las webs de terceros enlazadas desde aquí.</p>
+  <h2>Condiciones de uso</h2>
+  <p>El uso de esta web implica la aceptación de este aviso legal. Cualquier conflicto relacionado con la web se regirá por la legislación española.</p>
+</Legal>

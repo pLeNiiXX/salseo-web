@@ -1,0 +1,8 @@
+---
+interface Props { dir?: 'derecha' | 'abajo' | 'diagonal'; }
+const { dir = 'derecha' } = Astro.props;
+const rot = { derecha: 0, abajo: 90, diagonal: -45 }[dir];
+---
+<svg class="flecha" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style={`rotate:${rot}deg`}>
+  <path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

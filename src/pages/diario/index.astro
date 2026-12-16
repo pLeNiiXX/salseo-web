@@ -1,0 +1,101 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Flecha from '../../components/Flecha.astro';
+import CtaFinal from '../../components/CtaFinal.astro';
+
+const path = '/diario/';
+const entradas = (await getCollection('diario')).sort((a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf());
+const fmt = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
+---
+<Base title="Diario · Crónicas de Salseo" description="Crónicas de las fiestas de Salseo: el Mega Salseo del BEC, la Fan Zone del Bilbao Basket y lo que venga." path={path} crumbs={[{ name: 'Diario', path }]} pageType="CollectionPage">
+  <section class="tema-crema diario">
+    <div class="envoltura">
+      <p class="hora">Diario</p>
+      <h1 class="diario__titulo">Lo que pasó <span>(y se contó).</span></h1>
+      <ol class="diario__lista">
+        {entradas.map((e, i) => (
+          <li class="cronica" data-aparece style={`--retardo:${i * 0.08}s`}>
+            <a href={`/diario/${e.id}/`} class="cronica__enlace">
+              <figure class="foto cronica__foto">
+                <Image src={e.data.portada} alt={e.data.portadaAlt} widths={[480, 900, 1300]} sizes="(min-width: 56rem) 55vw, 94vw" loading={i === 0 ? 'eager' : 'lazy'} style={`view-transition-name: portada-${e.id}`} />
+              </figure>
+              <div class="cronica__texto">
+                <p class="cronica__meta">{e.data.etiqueta} · <time datetime={e.data.fecha.toISOString().slice(0, 10)}>{fmt.format(e.data.fecha)}</time></p>
+                <h2>{e.data.titulo}</h2>
+                <p>{e.data.entradilla}</p>
+                <span class="enlace-flecha">Leer <Flecha /></span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <CtaFinal hora={false} />
+</Base>
+
+<style>
+  .diario {
+    padding-block: clamp(8rem, 16vw, 11rem) clamp(4rem, 8vw, 7rem);
+  }
+  .diario__titulo {
+    font-size: var(--t-h1);
+    margin-block: 1rem clamp(2.5rem, 6vw, 4rem);
+    max-width: 12ch;
+  }
+  .diario__titulo span {
+    color: var(--magenta-hondo);
+  }
+  .diario__lista {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: clamp(3rem, 6vw, 5rem);
+  }
+  .cronica__enlace {
+    display: grid;
+    gap: 1.5rem;
+    text-decoration: none;
+  }
+  @media (min-width: 56rem) {
+    .cronica__enlace {
+      grid-template-columns: 1.3fr 1fr;
+      align-items: center;
+      gap: 3rem;
+    }
+    .cronica:nth-child(even) .cronica__foto {
+      order: 2;
+    }
+  }
+  .cronica__foto {
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radio-l);
+  }
+  .cronica__foto img {
+    transition: transform 0.9s var(--ease-out);
+  }
+  .cronica__enlace:hover .cronica__foto img {
+    transform: scale(1.05);
+  }
+  .cronica__texto {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+  .cronica__meta {
+    font-size: var(--t-small);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--magenta-hondo);
+  }
+  .cronica h2 {
+    font-size: var(--t-h3);
+  }
+  .cronica__texto > p:not(.cronica__meta) {
+    font-size: var(--t-lead);
+    line-height: 1.4;
+  }
+</style>

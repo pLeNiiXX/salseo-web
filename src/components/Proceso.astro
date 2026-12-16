@@ -1,0 +1,77 @@
+---
+/** Cómo trabajamos: pasos contados como la previa de una fiesta. */
+interface Props {
+  titulo?: string;
+  pasos?: { t: string; d: string }[];
+}
+const {
+  titulo = 'De la llamada a la última canción.',
+  pasos = [
+    { t: 'Nos cuentas', d: 'Fecha, sitio, público y lo que se te pasa por la cabeza. Por WhatsApp, por teléfono o en persona.' },
+    { t: 'Lo diseñamos', d: 'Te proponemos formato, música, puestos y horarios, con su presupuesto.' },
+    { t: 'Lo coordinamos', d: 'Espacio, tiempos, montaje y todo lo que haya que cuadrar con quien toque.' },
+    { t: 'Lo montamos', d: 'Llegamos con el equipo, la cabina, las carpas y la feria.' },
+    { t: 'Se baila', d: 'DJs y animación de principio a fin. Y al terminar, recogemos.' },
+  ],
+} = Astro.props;
+---
+<div class="proceso">
+  <h2 class="proceso__titulo">{titulo}</h2>
+  <ol class="proceso__lista">
+    {pasos.map((p, i) => (
+      <li class="proceso__paso" data-aparece style={`--retardo:${i * 0.07}s`}>
+        <span class="proceso__n">{i + 1}</span>
+        <h3>{p.t}</h3>
+        <p>{p.d}</p>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .proceso__titulo {
+    font-size: var(--t-h2);
+    max-width: 16ch;
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  }
+  .proceso__lista {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    counter-reset: paso;
+  }
+  @media (min-width: 48rem) {
+    .proceso__lista {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 72rem) {
+    .proceso__lista {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+  .proceso__paso {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding: 1.5rem;
+    border-radius: var(--radio);
+    border: 2px solid var(--linea);
+  }
+  .proceso__n {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--acento);
+    color: var(--fondo);
+    font-weight: 800;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+  .proceso__paso h3 {
+    font-size: 1.6rem;
+  }
+</style>

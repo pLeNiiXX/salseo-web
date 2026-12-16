@@ -1,0 +1,78 @@
+---
+interface Props {
+  titulo: string;
+  formatos: { nombre: string; texto: string }[];
+}
+const { titulo, formatos } = Astro.props;
+---
+<div class="formatos">
+  <h2 class="formatos__titulo">{titulo}</h2>
+  <ul class="formatos__lista">
+    {formatos.map((f, i) => (
+      <li class={`formato formato--${i % 4}`} data-aparece style={`--retardo:${i * 0.06}s`}>
+        <span class="formato__n">{String(i + 1).padStart(2, '0')}</span>
+        <h3>{f.nombre}</h3>
+        <p>{f.texto}</p>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .formatos__titulo {
+    font-size: var(--t-h2);
+    max-width: 14ch;
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  }
+  .formatos__lista {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 48rem) {
+    .formatos__lista {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .formato {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    min-height: 15rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: var(--radio-l);
+    transition: transform 0.5s var(--ease-rebote);
+  }
+  .formato:hover {
+    transform: rotate(-1.2deg) scale(1.01);
+  }
+  .formato--0 {
+    background: var(--magenta);
+    color: var(--blanco);
+  }
+  .formato--1 {
+    background: var(--amarillo);
+    color: var(--tinta);
+  }
+  .formato--2 {
+    background: var(--noche);
+    color: var(--crema);
+  }
+  .formato--3 {
+    background: var(--crema);
+    color: var(--tinta);
+    outline: 2px solid var(--linea);
+  }
+  .formato__n {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .formato h3 {
+    font-size: var(--t-h3);
+    margin-top: auto;
+  }
+  .formato p {
+    max-width: 40ch;
+  }
+</style>

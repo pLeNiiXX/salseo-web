@@ -1,0 +1,294 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Logos from '../components/Logos.astro';
+import Proceso from '../components/Proceso.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import Flecha from '../components/Flecha.astro';
+import { FERIA, HISTORIA, LUGARES, PRODUCCION } from '../data/site';
+
+import carpaCuadrilla from '../assets/fotos/carpa-cuadrilla.jpg';
+
+const path = '/quienes-somos/';
+const title = 'Quiénes somos · Salseo, productora de fiestas de Bilbao';
+const description =
+  'Salseo nació en Bilbao en 2024 con una obsesión: que cada fiesta funcione de verdad. Del primer tardeo en Moma al Mega Salseo del BEC, esta es la historia.';
+---
+<Base title={title} description={description} path={path} crumbs={[{ name: 'Quiénes somos', path }]} pageType="AboutPage" ogImage="/og/quienes-somos.jpg" ogImageAlt="Una cuadrilla grande posando bajo la carpa rotulada de Salseo">
+  <PageHero
+    antetitulo="Quiénes somos"
+    titulo="Aquí empieza"
+    remate="el salseo."
+    lead="Una productora nacida en Bilbao con una obsesión: que cada fiesta funcione de verdad. No hacemos eventos por hacer. Hacemos fiestas que funcionan."
+    foto={carpaCuadrilla}
+    alt="Una cuadrilla grande posando bajo la carpa rotulada de Salseo"
+    foco="50% 40%"
+  >
+    <a class="btn" href="/contacto/">Monta tu Salseo <Flecha /></a>
+    <a class="btn btn--hueco" href="#historia">La historia</a>
+  </PageHero>
+
+  <section class="tema-crema seccion historia" id="historia" aria-labelledby="historia-titulo">
+    <div class="envoltura historia__rejilla">
+      <div class="historia__cabeza">
+        <p class="hora">La historia, por capítulos</p>
+        <h2 id="historia-titulo">Todo salseo tiene un origen.</h2>
+        <p class="lead">Empezamos con un tardeo en Moma, «para ponerlo patas arriba». Catorce meses después, montamos el Mega Salseo en el BEC.</p>
+      </div>
+      <ol class="historia__linea">
+        {HISTORIA.map((h, i) => (
+          <li class="historia__cap" data-aparece>
+            <p class="historia__fecha">{h.fecha}</p>
+            <h3>{h.titulo}</h3>
+            <p>{h.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="tema-amarillo seccion" aria-labelledby="feria-q">
+    <div class="envoltura">
+      <p class="hora">La feria Salseo</p>
+      <h2 id="feria-q" class="feria-q__titulo">Lo que nos hace reconocibles.</h2>
+      <ul class="feria-q__rejilla">
+        {FERIA.map((p, i) => (
+          <li class="feria-q__item" data-aparece style={`--retardo:${(i % 3) * 0.06}s`}>
+            <figure class="foto feria-q__foto"><Image src={p.foto} alt={p.alt} widths={[400, 700]} sizes="(min-width: 64rem) 28vw, (min-width: 40rem) 44vw, 90vw" /></figure>
+            <span class="pegatina pegatina--noche feria-q__peg" style={`--giro:${i % 2 ? 6 : -6}deg`}>{p.pegatina}</span>
+            <h3>{p.nombre}</h3>
+            <p>{p.texto}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="tema-magenta seccion" aria-labelledby="produccion-q">
+    <div class="envoltura produccion-q">
+      <div>
+        <p class="hora">Producción integral · 360 Salseo</p>
+        <h2 id="produccion-q">La música es solo el principio. Lo nuestro es todo lo demás.</h2>
+      </div>
+      <ul class="produccion-q__lista">
+        {PRODUCCION.map((p) => (
+          <li><strong>{p.nombre}.</strong> {p.texto}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="tema-crema seccion">
+    <div class="envoltura"><Proceso /></div>
+  </section>
+
+  <section class="tema-noche seccion" aria-labelledby="lugares-titulo">
+    <div class="envoltura">
+      <p class="hora">Dónde ha habido salseo</p>
+      <h2 id="lugares-titulo" class="lugares__titulo">Del Botxo a la tierruca.</h2>
+      <ul class="lugares">
+        {LUGARES.map((l, i) => <li style={`--i:${i}`} data-aparece>{l}</li>)}
+      </ul>
+    </div>
+    <div class="lugares__logos"><Logos /></div>
+  </section>
+
+  <CtaFinal titulo="¿Escribimos el siguiente capítulo?" hora={false} />
+</Base>
+
+<style>
+  .historia__rejilla {
+    display: grid;
+    gap: 3rem;
+  }
+  @media (min-width: 60rem) {
+    .historia__rejilla {
+      grid-template-columns: 1fr 1.3fr;
+      gap: 5rem;
+    }
+    .historia__cabeza {
+      position: sticky;
+      top: 7rem;
+      align-self: start;
+    }
+  }
+  .historia__cabeza {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .historia__cabeza h2 {
+    font-size: var(--t-h2);
+    max-width: 12ch;
+  }
+  .historia__linea {
+    position: relative;
+    list-style: none;
+    padding: 0 0 0 2.5rem;
+    display: grid;
+    gap: 3rem;
+  }
+  .historia__linea::before,
+  .historia__linea::after {
+    content: '';
+    position: absolute;
+    left: 0.55rem;
+    top: 0.4rem;
+    bottom: 0;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--linea);
+  }
+  .historia__linea::after {
+    background: var(--magenta);
+    transform-origin: top;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .historia__linea::after {
+        animation: dibuja linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 70%;
+      }
+    }
+  }
+  @keyframes dibuja {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  .historia__cap {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .historia__cap::before {
+    content: '';
+    position: absolute;
+    left: -2.5rem;
+    top: 0.2rem;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    background: var(--amarillo);
+    outline: 4px solid var(--crema);
+    z-index: 1;
+  }
+  .historia__fecha {
+    font-weight: 700;
+    font-size: var(--t-small);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--magenta-hondo);
+  }
+  .historia__cap h3 {
+    font-size: var(--t-h3);
+  }
+  .historia__cap p:last-child {
+    font-size: var(--t-lead);
+    line-height: 1.4;
+    max-width: 40ch;
+  }
+  .feria-q__titulo {
+    font-size: var(--t-h2);
+    margin-block: 1rem clamp(2rem, 5vw, 3.5rem);
+  }
+  .feria-q__rejilla {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 2.5rem 1.25rem;
+  }
+  @media (min-width: 40rem) {
+    .feria-q__rejilla {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .feria-q__rejilla {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .feria-q__item {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+  .feria-q__foto {
+    aspect-ratio: 4 / 5;
+    margin-bottom: 0.75rem;
+  }
+  .feria-q__peg {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+  }
+  .feria-q__item h3 {
+    font-size: 1.75rem;
+  }
+  .produccion-q {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 60rem) {
+    .produccion-q {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+  }
+  .produccion-q h2 {
+    font-size: var(--t-h2);
+    color: var(--crema);
+    margin-top: 1rem;
+  }
+  .produccion-q__lista {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+    font-size: var(--t-lead);
+    line-height: 1.4;
+  }
+  .produccion-q__lista li {
+    padding-bottom: 1.25rem;
+    border-bottom: 2px solid color-mix(in srgb, var(--blanco) 30%, transparent);
+  }
+  .produccion-q__lista strong {
+    color: var(--blanco);
+    text-decoration: underline 3px var(--amarillo);
+    text-underline-offset: 0.2em;
+  }
+  .lugares__titulo {
+    font-size: var(--t-h1);
+    margin-block: 1rem clamp(2rem, 5vw, 3rem);
+  }
+  .lugares {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: clamp(4rem, 8vw, 6rem);
+  }
+  .lugares li {
+    padding: 0.55em 1.1em;
+    border-radius: 999px;
+    border: 2px solid var(--amarillo);
+    font-weight: 700;
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    --retardo: calc(var(--i) * 0.04s);
+  }
+  .lugares li:nth-child(3n + 1) {
+    background: var(--amarillo);
+    color: var(--tinta);
+  }
+  .lugares__logos {
+    margin-bottom: clamp(4rem, 8vw, 6rem);
+  }
+  .salseos-titulo {
+    font-size: var(--t-h2);
+    color: var(--amarillo);
+    margin-bottom: 2rem;
+  }
+</style>

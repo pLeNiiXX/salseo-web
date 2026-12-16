@@ -1,0 +1,140 @@
+---
+import '@fontsource-variable/bricolage-grotesque/standard.css';
+import '../styles/global.css';
+import fuenteLatin from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Reloj from '../components/Reloj.astro';
+import { abs, negocioNode, websiteNode, webPageNode, breadcrumbNode, type Crumb } from '../lib/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Ruta canónica con barra final */
+  path: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
+  pageType?: string;
+  schema?: Record<string, unknown>[];
+  /** Migas sin «Inicio» (se añade sola) */
+  crumbs?: Crumb[];
+  noindex?: boolean;
+  /** Color de la barra del navegador en móvil */
+  themeColor?: string;
+  /** Muestra el reloj del tardeo (solo en las páginas contadas por horas) */
+  reloj?: boolean;
+  preload?: { href: string; imagesrcset?: string; imagesizes?: string; media?: string }[];
+}
+
+const {
+  title,
+  description,
+  path,
+  ogImage = '/og/salseo.jpg',
+  ogImageAlt = 'Cuadrilla con sombreros vaqueros rosas y gafas de corazón en el photocall de Salseo',
+  ogType = 'website',
+  pageType = 'WebPage',
+  schema = [],
+  crumbs,
+  noindex = false,
+  themeColor = '#150a1e',
+  reloj = false,
+  preload = [],
+} = Astro.props;
+
+const canonical = abs(path);
+const migas: Crumb[] | undefined = crumbs ? [{ name: 'Inicio', path: '/' }, ...crumbs] : undefined;
+const graph = [
+  negocioNode(),
+  websiteNode(),
+  webPageNode({ path, name: title, description, type: pageType, image: ogImage, hasBreadcrumb: Boolean(migas) }),
+  ...(migas ? [breadcrumbNode(path, migas)] : []),
+  ...schema,
+];
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content={themeColor} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={fuenteLatin} as="font" type="font/woff2" crossorigin />
+    {preload.map((p) => <link rel="preload" as="image" href={p.href} imagesrcset={p.imagesrcset} imagesizes={p.imagesizes} media={p.media} fetchpriority="high" />)}
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Salseo" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={abs(ogImage)} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // si el JS de la web no llega a ejecutarse (red, extensión, navegador viejo), se quita «js» y todo se ve quieto
+      setTimeout(function () {
+        if (!window.__salseo) document.documentElement.classList.remove('js');
+      }, 4000);
+      // Transición entre páginas: la nueva se abre en círculo desde donde se hizo clic.
+      addEventListener('pagereveal', function (e) {
+        // si el navegador se salta la transición, no es un error
+        if (e.viewTransition) {
+          e.viewTransition.ready.catch(function () {});
+          e.viewTransition.finished.catch(function () {});
+        }
+        var raiz = document.documentElement;
+        try {
+          var p = JSON.parse(sessionStorage.getItem('salseo-clic') || 'null');
+          sessionStorage.removeItem('salseo-clic');
+          var tipo = window.navigation && navigation.activation && navigation.activation.navigationType;
+          // solo vale el clic que ha traído a esta página, y no al ir Atrás/Adelante
+          if (p && tipo !== 'traverse' && p.to === location.pathname && Date.now() - p.t < 4000) {
+            raiz.style.setProperty('--vt-x', p.x + 'px');
+            raiz.style.setProperty('--vt-y', p.y + 'px');
+          } else {
+            raiz.style.removeProperty('--vt-x');
+            raiz.style.removeProperty('--vt-y');
+          }
+        } catch (err) {}
+      });
+    </script>
+    {!noindex && <script type="application/ld+json" set:html={jsonLd} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <Fragment set:html={`<!--
+TESIS: Salseo hace fiestas que dan que hablar. La web se recorre como un tardeo: de las 17:00 al cierre, con el cielo cambiando de amarillo a magenta y a noche.
+MUNDO: magenta #DF007A y amarillo #F8AE33 (su logo y su photocall), noche #150A1E para la pista y crema #FFF3E3 para leer. Bricolage Grotesque estrecha y en 800 para titulares de verbena. Solo fotos suyas: la feria, la cabina, la cuadrilla. Pegatinas planas con datos verídicos.
+MOVIMIENTO: el vídeo vive dentro de las letras de SALSEO y la cámara entra por la E. La feria se recorre en horizontal. Las páginas se abren en círculo desde el clic. Todo se apaga con «reducir movimiento».
+-->`} />
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <Header />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    {reloj && <Reloj />}
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  main:focus {
+    outline: none;
+  }
+</style>

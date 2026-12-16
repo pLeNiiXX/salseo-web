@@ -1,0 +1,95 @@
+---
+/** 00:00 · ¿Y el próximo? Dos salidas: ir a un Salseo o montar uno. */
+import Icono from './Icono.astro';
+import Flecha from './Flecha.astro';
+import { SITE, wa } from '../data/site';
+
+interface Props {
+  titulo?: string;
+  /** Mensaje de WhatsApp de la puerta «Quiero uno» */
+  mensaje?: string;
+  hora?: boolean;
+  /** Color del capítulo anterior, para el fundido de entrada */
+  desde?: string;
+}
+const { titulo = '¿Y el próximo?', mensaje = '¡Hola, Salseo! Quiero montar una fiesta.', hora = true, desde } = Astro.props;
+---
+<section class="cta tema-magenta seccion" data-capitulo data-hora="00:00" data-momento="última canción" data-color="#df007a" data-desde={desde ? '' : undefined} style={desde ? `--desde:${desde}` : undefined} aria-labelledby="cta-titulo">
+  <div class="envoltura">
+    {hora && <p class="hora">00:00 · Última canción</p>}
+    <h2 id="cta-titulo" class="cta__titulo" data-aparece>{titulo}</h2>
+    <div class="cta__puertas">
+      <article class="cta__puerta cta__puerta--voy" data-aparece>
+        <p class="cta__etiqueta">Si vienes a bailar</p>
+        <h3>Pilla entrada o apúntate a lista.</h3>
+        <p>Las fechas salen en Fourvenues y en Instagram. Las buenas vuelan.</p>
+        <div class="acciones">
+          <a class="btn btn--noche" href="/entradas/"><Icono nombre="ticket" /> Próximos Salseos</a>
+          <a class="btn btn--hueco" href={SITE.instagram} rel="noopener"><Icono nombre="instagram" /> {SITE.instagramHandle}</a>
+        </div>
+      </article>
+      <article class="cta__puerta cta__puerta--monta" data-aparece style="--retardo:.12s">
+        <p class="cta__etiqueta">Si quieres una fiesta</p>
+        <h3>Cuéntanos la tuya y la montamos.</h3>
+        <p>Ayuntamiento, sala, marca o boda: dinos fecha, sitio y gente, y te respondemos con una propuesta.</p>
+        <div class="acciones">
+          <a class="btn" href="/contacto/">Monta tu Salseo <Flecha /></a>
+          <a class="btn btn--hueco" href={wa(mensaje)} rel="noopener"><Icono nombre="whatsapp" /> WhatsApp</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta__titulo {
+    font-size: var(--t-cartel);
+    margin-block: 1.25rem clamp(2.5rem, 6vw, 4.5rem);
+    color: var(--crema);
+  }
+  .cta__puertas {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 56rem) {
+    .cta__puertas {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .cta__puerta {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: clamp(1.5rem, 3.5vw, 3rem);
+    border-radius: var(--radio-l);
+  }
+  .cta__puerta--voy {
+    background: var(--amarillo);
+    color: var(--tinta);
+    --texto: var(--tinta);
+    --fondo: var(--amarillo);
+  }
+  .cta__puerta--monta {
+    background: var(--noche);
+    color: var(--crema);
+    --texto: var(--crema);
+    --fondo: var(--noche);
+  }
+  .cta__puerta h3 {
+    font-size: var(--t-h3);
+    max-width: 16ch;
+  }
+  .cta__puerta p:not(.cta__etiqueta) {
+    max-width: 44ch;
+  }
+  .cta__puerta .acciones {
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+  .cta__etiqueta {
+    font-size: var(--t-small);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+</style>

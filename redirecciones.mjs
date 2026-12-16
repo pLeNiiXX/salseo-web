@@ -1,0 +1,20 @@
+// URL de la web antigua (Hooba, con /es/) → URL nuevas. Se usan en astro.config.mjs y en la vista previa.
+export const antiguas = {
+  '/es': '/',
+  '/es/quienes-somos': '/quienes-somos/',
+  '/es/servicios': '/#donde',
+  '/es/servicios/ayuntamientos': '/ayuntamientos/',
+  '/es/servicios/salas': '/salas/',
+  '/es/servicios/grandes-eventos': '/grandes-eventos/',
+  '/es/servicios/bodas': '/bodas/',
+  '/es/servicios/entradas-y-listas': '/entradas/',
+  '/es/blog': '/diario/',
+  '/es/blog/mega-salseo-una-despedida-de-ano-a-lo-grande-en-el-bec': '/diario/mega-salseo-2025-bec/',
+  '/es/blog/asi-vivimos-la-fan-zone-de-la-final-del-bilbao-basket-en-miribilla': '/diario/fan-zone-bilbao-basket-miribilla/',
+  '/es/contacto': '/contacto/',
+  '/es/aviso-legal': '/aviso-legal/',
+  '/es/politica-de-privacidad': '/privacidad/',
+  '/es/politica-de-cookies': '/cookies/',
+  '/es/mapa-web': '/',
+  '/es/accesibilidad': '/',
+};

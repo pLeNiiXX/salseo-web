@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+interface Props { title: string; description: string; path: string; titulo: string; actualizado: string; }
+const { title, description, path, titulo, actualizado } = Astro.props;
+---
+<Base title={title} description={description} path={path} crumbs={[{ name: titulo, path }]}>
+  <section class="legal tema-crema">
+    <div class="envoltura">
+      <p class="hora">Letra pequeña</p>
+      <h1>{titulo}</h1>
+      <p class="legal__fecha">Última actualización: {actualizado}</p>
+      <div class="legal__cuerpo texto"><slot /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal {
+    padding-block: clamp(8rem, 16vw, 11rem) clamp(4rem, 8vw, 7rem);
+  }
+  .legal h1 {
+    font-size: var(--t-h1);
+    margin-block: 1rem 0.75rem;
+  }
+  .legal__fecha {
+    font-size: var(--t-small);
+    margin-bottom: 2.5rem;
+  }
+  .legal__cuerpo {
+    max-width: 46rem;
+  }
+  .legal__cuerpo :global(h2) {
+    font-size: var(--t-h3);
+    margin-top: 2.5rem;
+  }
+  .legal__cuerpo :global(dl) {
+    display: grid;
+    gap: 0.25rem 1.5rem;
+  }
+  @media (min-width: 40rem) {
+    .legal__cuerpo :global(dl) {
+      grid-template-columns: 12rem 1fr;
+    }
+  }
+  .legal__cuerpo :global(dt) {
+    font-weight: 700;
+  }
+  .legal__cuerpo :global(dd) {
+    margin: 0 0 0.75rem;
+  }
+  .legal__cuerpo :global(a) {
+    color: var(--magenta-hondo);
+    font-weight: 600;
+  }
+</style>

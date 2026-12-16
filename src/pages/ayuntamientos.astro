@@ -1,0 +1,152 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Formatos from '../components/Formatos.astro';
+import Proceso from '../components/Proceso.astro';
+import Faq from '../components/Faq.astro';
+import Logos from '../components/Logos.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import Icono from '../components/Icono.astro';
+import Flecha from '../components/Flecha.astro';
+import { FORMATOS, wa, mail } from '../data/site';
+import { faqNode } from '../lib/seo';
+
+import nochePlaza from '../assets/fotos/noche-plaza.jpg';
+import cabinaRiano from '../assets/fotos/cabina-riano.jpg';
+import photocallAbanico from '../assets/fotos/photocall-abanico.jpg';
+import carpaNoche from '../assets/fotos/carpa-noche.jpg';
+import algodon from '../assets/fotos/algodon-azucar.jpg';
+import glitter from '../assets/fotos/glitter-tarros.jpg';
+
+const path = '/ayuntamientos/';
+const title = 'Fiestas patronales y tardeos para ayuntamientos · Salseo';
+const description =
+  'Fiestas patronales, tardeos familiares y programaciones festivas con cabina, sonido, luces, DJs y feria. Llevamos el tardeo a tu municipio.';
+
+const incluye = [
+  { t: 'La Cabina Salseo', d: 'Con sus arcos y la decoración que elijáis.', foto: cabinaRiano, alt: 'DJ en la cabina de Salseo con flores y letras gigantes de Riaño' },
+  { t: 'Photocall del pueblo', d: 'Con la imagen del municipio, para que la foto sea de aquí.', foto: photocallAbanico, alt: 'Dos amigas con un abanico de Salseo en el photocall' },
+  { t: 'Carpas y palomitas', d: 'Carpas propias y rotuladas y una máquina de palomitas de 1.700 W: la feria, alrededor del escenario.', foto: carpaNoche, alt: 'Carpa de Salseo iluminada de noche con gente en el puesto' },
+  { t: 'Rincón dulce', d: 'Gominolas y algodón de azúcar al momento: el sitio favorito de los golosos.', foto: algodon, alt: 'Algodón de azúcar rosa saliendo de la máquina' },
+  { t: 'Brilli-brilli', d: 'Maquillaje, glitter y calcomanías hechas para vuestras fiestas.', foto: glitter, alt: 'Tarros de purpurina de colores en el rincón de maquillaje' },
+];
+
+const faqs = [
+  { q: '¿Hacéis fiestas para todas las edades?', a: 'Sí. Aquí no importa la edad, importa el ritmo. Hacemos tardeos familiares, eventos de tarde y de noche y programaciones de varios días, y adaptamos la música y el ambiente a quien va a estar en la plaza.' },
+  { q: '¿Os encargáis de toda la producción?', a: 'Sí: sonido, iluminación, DJs, animación, elementos visuales y coordinación general. También llevamos la feria (carpas, palomitas, algodón de azúcar, maquillaje y photocall) si la queréis.' },
+  { q: '¿Trabajáis fuera de Bizkaia?', a: 'Sí. Además de Bizkaia hemos hecho fiesta en Gipuzkoa (Donostia), en Cantabria (Castro Urdiales, Guriezo, Ampuero) y en Riaño. Cuéntanos dónde es y lo vemos.' },
+  { q: '¿El photocall puede llevar la imagen del municipio?', a: 'Claro. Diseñamos el photocall para cada ocasión con la imagen del municipio, y le podemos añadir un estand con cámara Polaroid para que la gente se lleve la foto al momento.' },
+  { q: '¿Tenéis un dossier con las propuestas?', a: 'Sí, tenemos un dossier con los formatos que proponemos para fiestas municipales. Pídelo por WhatsApp o por correo y te lo enviamos.' },
+];
+
+const dossierWa = wa('¡Hola, Salseo! Escribo desde un ayuntamiento y me gustaría recibir el dossier de fiestas municipales.');
+const dossierMail = mail('Dossier de fiestas municipales', 'Hola, Salseo:\n\nOs escribo desde el Ayuntamiento de …… Nos gustaría recibir el dossier de fiestas municipales.\n\nFechas aproximadas:\nEspacio:\n\nGracias.');
+---
+<Base title={title} description={description} path={path} crumbs={[{ name: 'Ayuntamientos', path }]} schema={[faqNode(path, faqs)]} ogImage="/og/ayuntamientos.jpg" ogImageAlt="Plaza llena de noche frente al escenario de Salseo">
+  <PageHero
+    antetitulo="Para ayuntamientos"
+    titulo="Llevamos el tardeo"
+    remate="a vuestro pueblo."
+    lead="Fiestas patronales y festejos municipales de principio a fin: cabina, sonido, luces, DJs, animación y una feria alrededor. Vosotros ponéis la plaza. Nosotros, todo lo demás."
+    foto={nochePlaza}
+    alt="Plaza llena de noche frente al escenario de Salseo, con los brazos en alto"
+    foco="50% 60%"
+  >
+    <a class="btn" href={dossierWa} rel="noopener"><Icono nombre="whatsapp" /> Pedir el dossier</a>
+    <a class="btn btn--hueco" href={dossierMail}><Icono nombre="correo" /> Por correo</a>
+  </PageHero>
+
+  <section class="tema-crema seccion">
+    <div class="envoltura">
+      <Formatos titulo="Cuatro formas de hacer fiesta en tu municipio." formatos={FORMATOS.ayuntamientos} />
+    </div>
+  </section>
+
+  <section class="tema-amarillo seccion incluye" aria-labelledby="incluye-titulo">
+    <div class="envoltura">
+      <p class="hora">Lo que llega en el camión</p>
+      <h2 id="incluye-titulo" class="incluye__titulo">Una fiesta no es un altavoz.</h2>
+      <p class="lead">Toda la producción, del primer minuto al último baile, en manos de un mismo equipo. Para que el lunes en el pueblo solo se hable de la fiesta.</p>
+      <ul class="incluye__lista">
+        {incluye.map((x, i) => (
+          <li class="incluye__item" data-aparece style={`--retardo:${i * 0.06}s`}>
+            <figure class="foto incluye__foto"><Image src={x.foto} alt={x.alt} widths={[360, 640]} sizes="(min-width: 72rem) 18vw, (min-width: 40rem) 44vw, 90vw" /></figure>
+            <h3>{x.t}</h3>
+            <p>{x.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="tema-crema seccion">
+    <div class="envoltura"><Proceso /></div>
+  </section>
+
+  <section class="tema-noche seccion" aria-labelledby="ayto-logos">
+    <div class="envoltura">
+      <h2 id="ayto-logos" class="logos-titulo">Ya han pasado por Salseo.</h2>
+    </div>
+    <Logos tipos={['ayuntamiento']} unaFila />
+    <div class="envoltura cita">
+      <p class="cita__texto">«¿Quieres llevar el tardeo a tu municipio?»</p>
+      <p>Es la pregunta que más nos gusta. <a class="enlace-flecha" href={dossierWa} rel="noopener">Pídenos el dossier <Flecha /></a></p>
+    </div>
+  </section>
+
+  <section class="tema-crema seccion">
+    <div class="envoltura"><Faq faqs={faqs} /></div>
+  </section>
+
+  <CtaFinal titulo="¿Lo montamos en tu plaza?" mensaje="¡Hola, Salseo! Escribo desde un ayuntamiento y queremos montar unas fiestas." hora={false} />
+</Base>
+
+<style>
+  .incluye__titulo {
+    font-size: var(--t-h2);
+    margin-block: 1rem 1.25rem;
+    max-width: 14ch;
+  }
+  .incluye__lista {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem 1rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  @media (min-width: 40rem) {
+    .incluye__lista {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 72rem) {
+    .incluye__lista {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+  .incluye__foto {
+    aspect-ratio: 3 / 4;
+    margin-bottom: 1rem;
+  }
+  .incluye__item h3 {
+    font-size: 1.6rem;
+    margin-bottom: 0.35rem;
+  }
+  .logos-titulo {
+    font-size: var(--t-h2);
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+  }
+  .cita {
+    margin-top: clamp(3rem, 7vw, 5rem);
+    display: grid;
+    gap: 1rem;
+  }
+  .cita__texto {
+    font-weight: 800;
+    font-stretch: 78%;
+    font-size: var(--t-h3);
+    line-height: 1;
+    color: var(--amarillo);
+  }
+</style>

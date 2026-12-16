@@ -1,0 +1,88 @@
+---
+interface Props {
+  titulo?: string;
+  faqs: { q: string; a: string }[];
+}
+const { titulo = 'Lo que nos suelen preguntar', faqs } = Astro.props;
+---
+<div class="faq">
+  <h2 class="faq__titulo">{titulo}</h2>
+  <div class="faq__lista">
+    {faqs.map((f) => (
+      <details class="faq__item">
+        <summary>
+          <span>{f.q}</span>
+          <span class="faq__mas" aria-hidden="true"></span>
+        </summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </div>
+</div>
+
+<style>
+  .faq {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 60rem) {
+    .faq {
+      grid-template-columns: 1fr 1.6fr;
+      gap: 4rem;
+    }
+  }
+  .faq__titulo {
+    font-size: var(--t-h2);
+    max-width: 12ch;
+  }
+  .faq__lista {
+    border-top: 1px solid var(--linea);
+  }
+  .faq__item {
+    border-bottom: 1px solid var(--linea);
+  }
+  .faq__item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.25rem;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 700;
+    font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+    line-height: 1.3;
+  }
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq__mas {
+    position: relative;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--acento);
+    transition: transform 0.4s var(--ease-rebote);
+  }
+  .faq__mas::before,
+  .faq__mas::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 0.9rem;
+    height: 2px;
+    background: var(--fondo);
+    translate: -50% -50%;
+  }
+  .faq__mas::after {
+    rotate: 90deg;
+  }
+  .faq__item[open] .faq__mas {
+    transform: rotate(135deg);
+  }
+  .faq__item p {
+    padding-bottom: 1.5rem;
+    max-width: 60ch;
+  }
+</style>

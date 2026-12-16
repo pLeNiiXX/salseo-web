@@ -1,0 +1,171 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Formatos from '../components/Formatos.astro';
+import Logos from '../components/Logos.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import Icono from '../components/Icono.astro';
+import { FORMATOS, MARCAS_FIESTA, wa } from '../data/site';
+
+import escenarioArcos from '../assets/fotos/escenario-arcos-2.jpg';
+import photocallPalomitas from '../assets/fotos/photocall-palomitas.jpg';
+import cabinaKiosko from '../assets/fotos/cabina-kiosko.jpg';
+import maquillajeAbanicos from '../assets/fotos/maquillaje-abanicos.jpg';
+
+const path = '/salas/';
+const title = 'Tardeos y fiestas temáticas para salas y clubes · Salseo';
+const description =
+  'Tardeos, noches y fiestas temáticas para tu sala, con puestos, decoración, DJs y animación: Tardeo Salsero, Pink Night, Sunset Tardeo…';
+
+const marcas = [
+  { n: 'Tardeo Salsero', d: 'El tardeo de la casa. El que da nombre a nuestro Instagram.' },
+  { n: 'Mega Salseo', d: 'El formato grande, para recintos grandes.' },
+  { n: 'Pink Night', d: 'Noche temática en rosa.' },
+  { n: 'Perreo Night', d: 'Lo que su nombre indica.' },
+  { n: 'Sunset Tardeo', d: 'El tardeo, a la hora en que baja el sol.' },
+  { n: 'Tardeo Costero', d: 'El tardeo se va a la costa: de Barrika a Noja.' },
+];
+---
+<Base title={title} description={description} path={path} crumbs={[{ name: 'Salas', path }]} ogImage="/og/salas.jpg" ogImageAlt="Escenario de Salseo bajo una estructura de arcos iluminada en violeta">
+  <PageHero
+    antetitulo="Para salas y clubes"
+    titulo="Tu sala,"
+    remate="en modo Salseo."
+    lead="Tardeos, noches y fiestas temáticas con sus puestos, su decoración, sus DJs y su animación. Una fecha suelta o una temporada entera, adaptada al público de tu sala."
+    foto={escenarioArcos}
+    alt="Escenario de Salseo bajo una estructura de arcos iluminada en violeta y rosa"
+  >
+    <a class="btn" href={wa('¡Hola, Salseo! Tengo una sala y me gustaría hacer un Salseo.')} rel="noopener"><Icono nombre="whatsapp" /> Hablemos</a>
+    <a class="btn btn--hueco" href="/contacto/">Monta tu Salseo</a>
+  </PageHero>
+
+  <section class="tema-crema seccion">
+    <div class="envoltura">
+      <Formatos titulo="Lo que hacemos en una sala." formatos={FORMATOS.salas} />
+    </div>
+  </section>
+
+  <section class="tema-magenta seccion marcas" aria-labelledby="marcas-titulo">
+    <div class="envoltura">
+      <p class="hora">Fiestas con nombre propio</p>
+      <h2 id="marcas-titulo" class="marcas__titulo">Nuestras fiestas ya tienen nombre.</h2>
+      <ul class="marcas__lista">
+        {marcas.map((m, i) => (
+          <li class="marca" data-aparece style={`--retardo:${i * 0.05}s`}>
+            <span class="marca__nombre">{m.n}</span>
+            <span class="marca__desc">{m.d}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="marcas__nota">¿Tienes otra idea? Nos encantan las temáticas nuevas.</p>
+    </div>
+  </section>
+
+  <section class="tema-crema seccion galeria" aria-labelledby="galeria-titulo">
+    <div class="envoltura galeria__rejilla">
+      <div class="galeria__texto">
+        <h2 id="galeria-titulo">Cada sala tiene su público. Le hacemos su fiesta.</h2>
+        <p class="lead">No es lo mismo un tardeo en Moma que uno en Playa Madre. Ajustamos la música, el sonido, las luces y la animación a la gente de tu sala, y llegamos con todo pensado.</p>
+        <span class="pegatina pegatina--magenta" style="--giro:-5deg" data-pop>+30.000 en Instagram</span>
+      </div>
+      <figure class="foto galeria__a" data-obturador><Image src={photocallPalomitas} alt="Tres amigas con cucuruchos de palomitas en el photocall de Salseo" widths={[480, 800]} sizes="(min-width: 56rem) 30vw, 90vw" /></figure>
+      <figure class="foto galeria__b" data-obturador><Image src={cabinaKiosko} alt="Cabina de Salseo en un quiosco iluminado de noche, con un neón de SAL" widths={[400, 700]} sizes="(min-width: 56rem) 22vw, 60vw" /></figure>
+      <figure class="foto galeria__c" data-obturador><Image src={maquillajeAbanicos} alt="Espejo con bombillas y abanicos de Salseo sobre una mesa rosa" widths={[400, 700]} sizes="(min-width: 56rem) 22vw, 60vw" /></figure>
+    </div>
+  </section>
+
+  <section class="tema-noche seccion" aria-labelledby="salas-logos">
+    <div class="envoltura">
+      <h2 id="salas-logos" class="logos-titulo">Salas y clubes que ya han hecho Salseo.</h2>
+    </div>
+    <Logos tipos={['sala']} unaFila />
+  </section>
+
+  <CtaFinal titulo="¿Qué noche te hacemos?" mensaje="¡Hola, Salseo! Tengo una sala y me gustaría hacer un Salseo." hora={false} />
+</Base>
+
+<style>
+  .marcas__titulo {
+    font-size: var(--t-h2);
+    color: var(--crema);
+    margin-block: 1rem clamp(2rem, 5vw, 3.5rem);
+    max-width: 14ch;
+  }
+  .marcas__lista {
+    list-style: none;
+    padding: 0;
+    border-top: 2px solid color-mix(in srgb, var(--blanco) 35%, transparent);
+  }
+  .marca {
+    display: grid;
+    gap: 0.25rem 2rem;
+    padding-block: 1.1rem;
+    border-bottom: 2px solid color-mix(in srgb, var(--blanco) 35%, transparent);
+  }
+  @media (min-width: 52rem) {
+    .marca {
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+    }
+  }
+  .marca__nombre {
+    font-weight: 800;
+    font-stretch: 78%;
+    font-size: clamp(2.2rem, 6vw, 4.8rem);
+    line-height: 0.95;
+    color: var(--crema);
+    transition: color 0.3s, transform 0.5s var(--ease-out);
+  }
+  .marca:hover .marca__nombre {
+    color: var(--noche);
+    transform: translateX(0.3em);
+  }
+  .marca__desc {
+    font-size: var(--t-lead);
+    line-height: 1.35;
+  }
+  .marcas__nota {
+    margin-top: 1.75rem;
+    font-weight: 700;
+  }
+  .galeria__rejilla {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 56rem) {
+    .galeria__rejilla {
+      grid-template-columns: 1.1fr 1fr 0.8fr;
+      grid-template-rows: auto auto;
+      align-items: start;
+    }
+    .galeria__texto {
+      grid-row: 1 / span 2;
+      padding-right: 2rem;
+    }
+    .galeria__a {
+      grid-row: 1 / span 2;
+    }
+  }
+  .galeria__texto {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    margin-bottom: 1.5rem;
+  }
+  .galeria__texto h2 {
+    font-size: var(--t-h2);
+  }
+  .galeria__a {
+    aspect-ratio: 3 / 4;
+  }
+  .galeria__b,
+  .galeria__c {
+    aspect-ratio: 4 / 5;
+  }
+  .logos-titulo {
+    font-size: var(--t-h2);
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+    max-width: 18ch;
+  }
+</style>
